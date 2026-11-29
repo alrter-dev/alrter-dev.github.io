@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Vision — Sailaware">Vision — Sailaware</title>
+<meta name="description" content="La vision de Sailaware : une approche scientifique — un routage décrit et mesuré, une IA qui n'invente aucun chiffre, un jumeau numérique fondé sur la physique du bateau." data-en-content="Sailaware's vision: a scientific approach — routing that is described and measured, an AI that invents no number, a digital twin built on the boat's physics.">
+<meta name="theme-color" content="#0E1822">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23bef264'/%3E%3Cg fill='none' stroke='%230E1822' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' transform='scale(0.72) translate(4.6 4.6)'%3E%3Cpath d='M2 20a2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1'/%3E%3Cpath d='M4 18 2 6l10 6 10-6-2 12'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vision — Sailaware">
+<meta property="og:description" content="La vision de Sailaware : une approche scientifique — un routage décrit et mesuré, une IA qui n'invente aucun chiffre, un jumeau numérique fondé sur la physique du bateau.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<style>
+/* La vision (refonte 7.3, N+708) : l'ouverture de l'accueil, puis trois sections — le routage, l'intelligence
+   artificielle, le Digital Twin —, puis la carte « Télécharger Sailaware » de l'accueil.
+   Recopiés de routing.html : les six briques (le haut de chacune, en cartes fixes, sans « En savoir plus » ni détail)
+   et les deux encadrés PDF. Recopiés de sparring-skipper.html : le paragraphe, la chaîne et l'exemple « à trous »
+   de la section « Le principe ». Les règles par taille d'écran sont dans des balises style à attribut media, plus bas. */
+
+/* l'ouverture : celle de l'accueil */
+.ouverture .wrap { padding-block: 60px 76px; }
+.ouverture .titre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 24px 56px; align-items: end; }
+.ouverture h1 { font-size: clamp(30px, 4.2vw, 58px); line-height: 1.05; font-weight: 700; letter-spacing: -.03em; margin-top: 14px; }
+.ouverture .chapeau { font-size: 19px; line-height: 1.5; color: var(--muted); }
+
+/* les liens de suite */
+a.suite { display: inline-block; margin-top: 26px; font: 600 14px/1.3 var(--mono); color: var(--accent); text-decoration: none; }
+a.suite:hover { color: var(--accent-hover); }
+.tete + a.suite { margin-top: 0; }
+
+/* le routage : les six briques de routing.html, en cartes fixes (les règles d'ouverture et de clic retirées) */
+.briques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.brique { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-width: 0; }
+.brique { display: grid; align-content: start; }
+.brique > svg { display: block; width: 100%; height: auto; background: var(--sea); }
+.brique .texte { display: grid; gap: 8px; padding: 16px 18px 18px; }
+.brique .num { font: 700 12px/1 var(--mono); color: var(--accent); letter-spacing: .12em; }
+.brique h3 { font-size: 18px; }
+.brique p { color: var(--muted); font-size: 15.5px; line-height: 1.5; }
+.banc { max-width: 46em; margin: 30px 0 24px; color: var(--muted); }
+
+/* les deux encadrés PDF : leurs règles, recopiées de routing.html */
+.note-pdf { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 14px; padding: 20px 22px; margin-bottom: 22px; }
+.note-pdf > svg { width: 40px; height: 48px; flex: none; }
+.note-pdf .txt { flex: 1 1 300px; min-width: 0; display: grid; gap: 5px; }
+.note-pdf .txt b { font: 700 18px/1.3 var(--mono); }
+.note-pdf .txt span { color: var(--muted); font-size: 15px; }
+.note-pdf .boutons { display: flex; flex-wrap: wrap; gap: 10px; }
+#resultats-complets, #note-technique { scroll-margin-top: 92px; }
+.note-pdf .boutons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.note-pdf .boutons .btn { justify-content: center; text-align: center; }
+.note-pdf:last-child { margin-bottom: 0; }
+
+/* l'intelligence artificielle : la chaîne et l'exemple « à trous », leurs règles recopiées de sparring-skipper.html */
+.chaine { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; counter-reset: c; }
+.chaine li { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 16px; display: grid; gap: 6px; align-content: start; }
+.chaine li:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 18px; font: 700 14px/1 var(--mono); color: var(--accent); background: var(--bg); padding: 2px 0; z-index: 1; }
+.chaine .n { font: 700 12px/1 var(--mono); color: var(--on-accent); background: var(--accent); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; }
+.chaine b { font: 600 14.5px/1.3 var(--mono); }
+.chaine li > span:last-child { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.chaine li:nth-child(4) { border-color: var(--accent); }
+.a-trous { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: center; }
+.a-trous-l { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 8px; }
+.a-trous-l .lib { font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.a-trous-l p { font-size: 17px; }
+.a-trous code { font: 600 14px/1 var(--mono); color: var(--iso); background: var(--surface-2); padding: 3px 6px; border-radius: 5px; }
+.a-trous mark { font: 700 17px/1 var(--mono); color: var(--on-accent); background: var(--accent); padding: 2px 6px; border-radius: 5px; }
+.a-trous .fleche { font: 700 24px/1 var(--mono); color: var(--accent); }
+
+/* la fin : la carte « Télécharger Sailaware » de l'accueil, sur un tiers */
+.trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.porte3 { display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); }
+.porte3 h3 { font-size: 19px; }
+.telecharger { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.telecharger .eyebrow { color: inherit; opacity: .72; }
+.telecharger p { font-size: 16px; line-height: 1.45; }
+.telecharger .btn { margin-top: auto; align-self: flex-start; background: var(--on-accent); color: var(--accent); }
+.telecharger .btn:hover { opacity: .9; }
+
+/* pied de page */
+footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+footer .wrap { padding-block: 34px 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 36px; }
+footer .signature { margin-right: auto; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--fg); }
+footer .reglages { margin-top: 0; }
+</style>
+<style media="(max-width: 960px)">
+nav.menu { display: none; }
+nav.menu.ouvert { display: grid; position: absolute; top: 100%; left: 0; right: 0; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+nav.menu.ouvert a { padding-block: 14px; border-top: 1px solid var(--line); }
+.burger { display: inline-block; }
+.ouverture .titre { grid-template-columns: minmax(0, 1fr); }
+.ouverture h1 { font-size: clamp(30px, 7vw, 54px); }
+.briques { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chaine { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chaine li::after { display: none; }
+.a-trous { grid-template-columns: minmax(0, 1fr); }
+.a-trous .fleche { transform: rotate(90deg); justify-self: center; }
+.trois { grid-template-columns: minmax(0, 1fr); }
+</style>
+<style media="(max-width: 620px)">
+body { font-size: 16px; }
+header.top .btn-plein { display: none; }
+section.bloc > .wrap { padding-block: 52px; }
+.ouverture .wrap { padding-block: 34px 52px; }
+.ouverture h1 { font-size: clamp(28px, 8.4vw, 44px); }
+.ouverture .chapeau { font-size: 17px; }
+.briques { grid-template-columns: minmax(0, 1fr); }
+.note-pdf .boutons { grid-template-columns: minmax(0, 1fr); width: 100%; }
+.porte3 { padding: 22px; }
+footer .wrap { flex-direction: column; align-items: flex-start; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="index.html"><img alt="" src="assets/logo.png">Sailaware</a>
+    <nav class="menu" id="menu" aria-label="Navigation principale" data-en-aria-label="Main navigation">
+      <a href="features.html" data-en="Features">Fonctionnalités</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="vision.html" aria-current="page" data-en="Vision">Vision</a>
+      <a href="prix.html" data-en="Pricing and terms">Prix et conditions</a>
+    </nav>
+    <div class="outils" style="display:flex;gap:10px;align-items:center">
+      <div class="pill-toggle" role="group" aria-label="Langue" data-en-aria-label="Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <button class="icon-btn theme-btn" type="button" aria-label="Basculer jour / nuit" data-en-aria-label="Switch day / night" title="Jour / Nuit" data-en-title="Day / Night"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </div>
+    <a class="btn btn-plein btn-petit" href="download.html" data-en="Download">Télécharger</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+
+<main id="haut">
+<section class="ouverture">
+  <div class="wrap">
+    <div class="titre">
+      <div>
+        <div class="eyebrow" data-en="Vision">Vision</div>
+        <h1 data-en="A scientific approach">Une approche scientifique</h1>
+      </div>
+      <div>
+        <p class="chapeau" data-en="Every Sailaware feature rests on a method that can be described, measured and checked.">Chaque fonction de Sailaware repose sur une méthode qu'on peut décrire, mesurer et vérifier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="routage">
+  <div class="wrap">
+    <div class="tete">
+      <div class="eyebrow" data-en="Routing">Le routage</div>
+      <h2 data-en="An algorithm that is described, measured and published.">Un algorithme décrit, mesuré et publié.</h2>
+      <p data-en="Sailaware computes with isochrones, the method of racing routers: start from the boat and see how far it can go, step by step. Here is the algorithm in six blocks.">Sailaware calcule par isochrones, la méthode des routeurs de course&#8239;: partir du bateau et regarder jusqu'où il peut aller, pas à pas. Voici l'algorithme en six briques.</p>
+    </div>
+    <div class="briques">
+      <div class="brique"><svg viewBox="0 0 360 220" aria-hidden="true">
+          <g fill="none" stroke="var(--iso)" stroke-width="1.4"><path d="M120 110 m -26 0 a 26 22 0 1 0 52 0 a 26 22 0 1 0 -52 0" opacity=".45"/><path d="M70 110 C 70 60, 150 44, 200 66 S 270 100, 250 140 S 140 186, 90 160 S 70 130, 70 110 Z" opacity=".7"/><path d="M34 110 C 30 40, 160 14, 240 40 S 340 100, 310 160 S 170 214, 80 196 S 36 150, 34 110 Z"/></g>
+          <g stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"><path d="M240 40 l 16 -12 M 240 40 l 20 -2 M 240 40 l 14 -18 M 240 40 l 19 7"/><path d="M310 160 l 20 6 M 310 160 l 18 14 M 310 160 l 21 -3 M 310 160 l 12 18"/><path d="M80 196 l -10 14 M 80 196 l -18 6 M 80 196 l -2 18"/></g>
+          <g fill="var(--accent)"><circle cx="240" cy="40" r="3"/><circle cx="310" cy="160" r="3"/><circle cx="80" cy="196" r="3"/></g>
+          <circle cx="120" cy="110" r="5" fill="var(--fg)"/>
+          <text x="16" y="24" font-family="var(--mono)" font-size="11" fill="var(--dim)" data-en="a fan of headings at each point of the front">un éventail de caps à chaque point du front</text>
+        </svg>
+          <div class="texte"><div class="num" data-en="1 · THE FRONT">1 · LE FRONT</div><h3 data-en="A fleet of virtual boats">Une flotte de bateaux virtuels</h3><p data-en="Boats identical to yours set off in every direction. At each step, only the edge of the fleet is kept: the isochrone.">Des bateaux identiques au vôtre partent dans toutes les directions. À chaque pas, on ne garde que le bord de la flotte&#8239;: l'isochrone.</p></div>
+      </div>
+      <div class="brique"><svg viewBox="0 0 360 220" aria-hidden="true">
+          <line x1="40" y1="150" x2="320" y2="70" stroke="var(--route)" stroke-width="3" stroke-linecap="round"/>
+          <g fill="var(--fg)"><circle cx="40" cy="150" r="5"/><circle cx="320" cy="70" r="5"/></g>
+          <g stroke="var(--dim)" stroke-width="1"><line x1="96" y1="128" x2="96" y2="140"/><line x1="152" y1="112" x2="152" y2="124"/><line x1="208" y1="96" x2="208" y2="108"/><line x1="264" y1="80" x2="264" y2="92"/></g>
+          <g stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" fill="#22d3ee"><path d="M68 112 l 0 -26"/><path d="M124 96 l 4 -26"/><path d="M180 80 l 8 -25"/><path d="M236 64 l 12 -23"/><path d="M292 48 l 15 -20"/></g>
+          <g fill="#22d3ee"><circle cx="68" cy="142" r="3"/><circle cx="124" cy="126" r="3"/><circle cx="180" cy="110" r="3"/><circle cx="236" cy="94" r="3"/><circle cx="292" cy="78" r="3"/></g>
+          <g font-family="var(--mono)" font-size="11" fill="var(--dim)"><text x="16" y="24" data-en="one heading per step, the distance slice by slice">un cap par pas, la distance tranche par tranche</text><text x="16" y="186" data-en="5-min slices · wind re-read in the middle of each">tranches de 5 min · vent relu au milieu de chacune</text></g>
+        </svg>
+          <div class="texte"><div class="num" data-en="2 · MOVING FORWARD">2 · AVANCER</div><h3 data-en="The wind re-read every 5 minutes">Le vent relu toutes les 5 minutes</h3><p data-en="A step lasts from 4 minutes near the start to 60 minutes offshore. During the step, the wind is re-read every 5 minutes, where the boat is.">Un pas dure de 4 minutes près du départ à 60 minutes au large. Pendant le pas, le vent est relu toutes les 5 minutes, là où se trouve le bateau.</p></div>
+      </div>
+      <div class="brique"><svg viewBox="0 0 360 220" aria-hidden="true">
+          <path d="M200 0 C 190 40, 220 70, 210 110 S 240 170, 230 220 H 360 V 0 Z" fill="var(--land)" stroke="var(--coast)"/>
+          <circle cx="80" cy="110" r="5" fill="var(--fg)"/>
+          <g stroke-width="1.8" stroke-linecap="round"><path d="M80 110 L 190 40" stroke="var(--vert, #4ade80)"/><path d="M80 110 L 196 92" stroke="#4ade80"/><path d="M80 110 L 250 120" stroke="#f87171"/><path d="M80 110 L 260 70" stroke="#f87171"/><path d="M80 110 L 186 168" stroke="#4ade80"/><path d="M80 110 L 260 180" stroke="#f87171"/></g>
+          <g font-family="var(--mono)" font-size="11"><text x="16" y="24" fill="var(--dim)" data-en="each leg tested against the coast">chaque trait testé contre la côte</text><text x="16" y="206" fill="#4ade80" data-en="kept">gardé</text><text x="70" y="206" fill="#f87171" data-en="rejected: it crosses land">rejeté&#8239;: il traverse la terre</text></g>
+        </svg>
+          <div class="texte"><div class="num" data-en="3 · DROPPING">3 · ÉCARTER</div><h3 data-en="Land, marks, direction">La terre, les marques, le cap</h3><p data-en="A boat that touches land, passes a mark on the wrong side, heads away from the goal or goes round in circles is dropped.">Un bateau qui touche la terre, passe une marque du mauvais côté, part à l'opposé du but ou tourne en rond est écarté.</p></div>
+      </div>
+      <div class="brique"><svg viewBox="0 0 360 220" aria-hidden="true">
+          <path d="M160 70 C 190 56, 230 70, 226 104 S 200 150, 168 140 S 132 92, 160 70 Z" fill="var(--land)" stroke="var(--coast)"/>
+          <g fill="none" stroke="var(--iso)" stroke-width="1.5"><path d="M30 200 C 60 120, 110 60, 150 50 C 120 80, 128 130, 170 150 C 210 160, 240 120, 236 80 C 260 70, 300 90, 330 120"/></g>
+          <path d="M30 200 C 80 90, 200 30, 330 120" fill="none" stroke="#f87171" stroke-width="1.4" stroke-dasharray="5 4"/>
+          <path d="M120 180 C 150 170, 190 172, 220 160 S 260 150, 280 132" fill="none" stroke="var(--route)" stroke-width="2.6" stroke-linecap="round"/>
+          <text x="16" y="24" font-family="var(--mono)" font-size="11" fill="var(--dim)" data-en="concave outline: the pocket behind the island">contour concave&#8239;: la poche derrière l'île</text>
+          <text x="214" y="44" font-family="var(--mono)" font-size="11" fill="#f87171" data-en="convex outline">contour convexe</text>
+        </svg>
+          <div class="texte"><div class="num" data-en="4 · THE OUTLINE">4 · LE CONTOUR</div><h3 data-en="An edge that keeps the hollows">Un bord qui garde les creux</h3><p data-en="The edge of the fleet follows the hollows behind islands and deep into bays, instead of stepping over them.">Le bord de la flotte suit les creux derrière les îles et au fond des baies, au lieu de les enjamber.</p></div>
+      </div>
+      <div class="brique"><svg viewBox="0 0 360 220" aria-hidden="true">
+          <path d="M30 180 L 70 150 L 90 165 L 130 120 L 150 140 L 190 96 L 210 112 L 250 70 L 270 86 L 320 40" fill="none" stroke="var(--dim)" stroke-width="1.6" stroke-dasharray="4 4"/>
+          <path d="M30 180 L 130 120 L 250 70 L 320 40" fill="none" stroke="var(--route)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="var(--fg)"><circle cx="30" cy="180" r="5"/></g><circle cx="320" cy="40" r="6.5" fill="none" stroke="var(--route)" stroke-width="2"/>
+          <g font-family="var(--mono)" font-size="11"><text x="16" y="24" fill="var(--dim)" data-en="the route traced back, then straightened">la route remontée, puis redressée</text><text x="16" y="204" fill="var(--route)" data-en="kept only if it is never slower">gardée seulement si elle n'est jamais plus lente</text></g>
+        </svg>
+          <div class="texte"><div class="num" data-en="5 · THE ROUTE">5 · LA ROUTE</div><h3 data-en="Arrival, then a straightened route">L'arrivée, puis une route redressée</h3><p data-en="The earliest arrival is kept, then the route is straightened without ever slowing it down.">On garde l'arrivée la plus tôt, puis on redresse la route sans jamais la ralentir.</p></div>
+      </div>
+      <div class="brique"><svg viewBox="0 0 360 220" aria-hidden="true"><path d="M200 0 L360 0 L360 96 L268 96 C240 96 226 102 216 106 L200 106 Z" fill="var(--land)" stroke="var(--coast)"/><path d="M200 220 L360 220 L360 128 L268 128 C240 128 226 118 216 114 L200 114 Z" fill="var(--land)" stroke="var(--coast)"/><g fill="none" stroke="var(--iso)" stroke-width="1.4"><path d="M 196.5 96 A 14 14 0 0 0 196.5 124" opacity="0.35"/><path d="M 194.0 86 A 24 24 0 0 0 194.0 134" opacity="0.45"/><path d="M 191.5 76 A 34 34 0 0 0 191.5 144" opacity="0.55"/><path d="M 189.0 66 A 44 44 0 0 0 189.0 154" opacity="0.65"/><path d="M 186.5 56 A 54 54 0 0 0 186.5 164" opacity="0.75"/><path d="M 184.0 46 A 64 64 0 0 0 184.0 174" opacity="0.85"/></g><g fill="var(--dim)" opacity=".6"><circle cx="26" cy="30" r="3"/><circle cx="44" cy="70" r="3"/><circle cx="30" cy="120" r="3"/><circle cx="52" cy="160" r="3"/><circle cx="36" cy="196" r="3"/><circle cx="70" cy="44" r="3"/><circle cx="66" cy="186" r="3"/></g><rect x="316" y="104" width="12" height="12" fill="var(--fg)"/><text x="210" y="160" font-family="var(--mono)" font-size="11" fill="var(--iso)">2 min</text></svg>
+          <div class="texte"><div class="num" data-en="6 · WHEN IT GETS STUCK">6 · QUAND ÇA COINCE</div><h3 data-en="Run again, or say why">Relancer, ou dire pourquoi</h3><p data-en="Narrows too tight, a mark placed on land, the forecast running out: the engine runs again, or explains what is blocking.">Un goulet trop étroit, une marque posée à terre, la météo qui s'arrête&#8239;: le moteur relance, ou explique ce qui bloque.</p></div>
+      </div>
+    </div>
+    <p class="banc" data-en="Before any release that changes the routes, the new engine is compared with the old one on every test case.">Avant chaque publication qui change les routes, le nouveau moteur est comparé à l'ancien sur tous les cas d'essai.</p>
+    <div class="note-pdf" id="note-technique">
+      <svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2 h22 l10 10 v34 h-32 z" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><path d="M26 2 v10 h10" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><text x="20" y="36" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="700" fill="var(--accent)">PDF</text></svg>
+      <div class="txt"><div class="eyebrow" data-en="To go further">Pour aller plus loin</div><b data-en="The full technical note">La note technique complète</b><span data-en="29 pages and 15 diagrams: every mechanism of the engine, its exact values and its limits.">29 pages et 15 schémas&#8239;: chaque mécanisme du moteur, ses valeurs exactes et ses limites.</span></div>
+      <div class="boutons"><a class="btn btn-plein" href="docs/sailaware-moteur-de-routage.pdf" download data-en="French · PDF, 1.0 MB">Français · PDF, 1,0 Mo</a><a class="btn btn-plein" href="docs/sailaware-routing-engine.pdf" download data-en="English · PDF, 1.0 MB">English · PDF, 1,0 Mo</a></div>
+    </div>
+    <div class="note-pdf" id="resultats-complets">
+      <svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2 h22 l10 10 v34 h-32 z" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><path d="M26 2 v10 h10" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><text x="20" y="36" text-anchor="middle" font-family="var(--mono)" font-size="10" font-weight="700" fill="var(--accent)">PDF</text></svg>
+      <div class="txt"><b data-en="All the results, passage by passage">Tous les résultats, voyage par voyage</b><span data-en="One page per passage: the map, the five routes and every figure. For readers who want to know more.">Une page par voyage&#8239;: la carte, les cinq routes et tous les chiffres. Pour qui veut en savoir plus.</span></div>
+      <div class="boutons"><a class="btn btn-plein" href="docs/sailaware-resultats-du-routage.pdf" download data-en="French · PDF, 2.1 MB">Français · PDF, 2,1 Mo</a><a class="btn btn-plein" href="docs/sailaware-routing-results.pdf" download data-en="English · PDF, 2.1 MB">English · PDF, 2,1 Mo</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="ia">
+  <div class="wrap">
+    <div class="tete">
+      <div class="eyebrow" data-en="Artificial intelligence">L'intelligence artificielle</div>
+      <h2 data-en="Algorithms compute; AI orchestrates.">Les algorithmes calculent&#8239;; l'IA orchestre.</h2>
+      <p data-en="An AI that talks about weather can be confidently wrong. Sparring Skipper is built so that this is impossible for the numbers: the computation establishes the facts, the AI puts them into words, and automatic checks reject any text that strays from them.">Une IA qui parle de météo peut se tromper avec aplomb. Sparring Skipper est construit pour que ce soit impossible sur les chiffres&#8239;: le calcul établit les faits, l'IA les met en mots, et des contrôles automatiques refusent tout texte qui s'en écarte.</p>
+    </div>
+    <ol class="chaine">
+      <li><span class="n">1</span><b data-en="The weather models">Les modèles météo</b><span data-en="Files from the major models — GFS, ECMWF, ICON, ARPEGE, AROME — and their ensembles, for your area and your dates.">Les fichiers des grands modèles — GFS, ECMWF, ICON, ARPEGE, AROME — et leurs ensembles, pour votre zone et vos dates.</span></li>
+      <li><span class="n">2</span><b data-en="The computation, without AI">Le calcul, sans IA</b><span data-en="Routes, named weather systems, the shelter of each night, probabilities.">Les routes, les systèmes nommés, l'abri de chaque nuit, les probabilités.</span></li>
+      <li><span class="n">3</span><b data-en="The fact sheet">La fiche de faits</b><span data-en="Everything the bulletin is allowed to say, each value with what it measures.">Tout ce que le bulletin a le droit de dire, chaque valeur avec ce qu'elle mesure.</span></li>
+      <li><span class="n">4</span><b data-en="The AI writes with blanks">L'IA rédige «&nbsp;à trous&nbsp;»</b><span data-en="It writes no number: each value is a reference to the fact sheet.">Elle n'écrit aucun nombre&#8239;: chaque valeur est un renvoi vers la fiche.</span></li>
+      <li><span class="n">5</span><b data-en="Two checks">Deux contrôles</b><span data-en="An invented number or a wrong reference, and the text is rejected, then redone.">Un nombre inventé ou un renvoi faux, et le texte est refusé puis repris.</span></li>
+      <li><span class="n">6</span><b data-en="A reading for meaning">Une relecture du sens</b><span data-en="A second AI rereads; its corrections only go through if the checks pass again.">Une seconde IA relit&#8239;; ses corrections ne passent que si les contrôles repassent.</span></li>
+    </ol>
+    <figure class="a-trous" aria-label="Un texte à trous : la phrase de l'IA et la valeur prise dans la fiche" data-en-aria-label="A text with blanks: the AI's sentence and the value taken from the fact sheet">
+      <div class="a-trous-l"><span class="lib" data-en="What the AI wrote">Ce que l'IA a écrit</span><p data-en="On the skipper's route, the probability of calm reaches <code>{{passage.S.calme_max.p}}</code>% on <code>{{passage.S.calme_max.date}}</code>, <code>{{passage.S.calme_max.dist_nm}}</code> miles from the start.">Sur la route du skipper, la probabilité de calme atteint <code>{{passage.S.calme_max.p}}</code> % le <code>{{passage.S.calme_max.date}}</code>, à <code>{{passage.S.calme_max.dist_nm}}</code> milles du départ.</p></div>
+      <div class="fleche" aria-hidden="true">→</div>
+      <div class="a-trous-l"><span class="lib" data-en="What you read">Ce que vous lisez</span><p data-en="On the skipper's route, the probability of calm reaches <mark>50</mark>% on <mark>Sun. 11/10</mark>, <mark>255</mark> miles from the start.">Sur la route du skipper, la probabilité de calme atteint <mark>50</mark> % le <mark>dim. 11/10</mark>, à <mark>255</mark> milles du départ.</p></div>
+    </figure>
+    <a class="suite" href="roadmap.html" data-en="Sparring Skipper, on the Roadmap page →">Sparring Skipper, sur la page Roadmap →</a>
+  </div>
+</section>
+
+<section class="bloc" id="digital-twin">
+  <div class="wrap">
+    <div class="tete">
+      <div class="eyebrow" data-en="The Digital Twin">Le Digital Twin</div>
+      <h2 data-en="The rigour of a naval architect.">La rigueur d'un architecte naval.</h2>
+      <p data-en="The Digital Twin will rest on a physical model of the boat, designed by a naval architect. It computes the boat's six motions in wind and sea — surge, sway, heave, roll, pitch and yaw — and trims its sails at best.">Le Digital Twin reposera sur un modèle physique du bateau, conçu par un architecte naval. Il calcule les six mouvements du bateau dans le vent et la mer — l'avance, la dérive, le pilonnement, le roulis, le tangage et le lacet — et règle ses voiles au mieux.</p>
+      <p data-en="A model is only worth anything if it is faithful: its fidelity is proven on real boats.">Un modèle ne vaut que s'il est fidèle&#8239;: sa fidélité se prouve sur des bateaux réels.</p>
+    </div>
+    <a class="suite" href="roadmap.html" data-en="The Digital Twin, on the Roadmap page →">Le Digital Twin, sur la page Roadmap →</a>
+  </div>
+</section>
+
+<section class="bloc" id="fin">
+  <div class="wrap">
+    <div class="trois">
+      <div class="porte3 telecharger">
+        <span class="eyebrow" data-en="Getting started">Pour commencer</span>
+        <h3 data-en="Download Sailaware">Télécharger Sailaware</h3>
+        <p data-en="The app is free, with every feature. For macOS and Windows. A nine-page getting-started guide, then your boat and your first voyage.">L'application gratuite, avec toutes ses fonctions. Pour macOS et Windows. Un guide de démarrage de neuf pages, puis votre bateau et votre premier voyage.</p>
+        <a class="btn" href="download.html" data-en="Download">Télécharger</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="signature"><a class="marque" href="index.html" style="font-size:16px"><img alt="" src="assets/logo.png" style="width:24px;height:24px;border-radius:6px">Sailaware</a></div>
+    <nav aria-label="Pied de page" data-en-aria-label="Footer">
+      <a href="nouveautes.html" data-en="What's new">Nouveautés</a>
+      <a href="about.html" data-en="About">À propos</a>
+      <a href="about.html#contact">Contact</a>
+      <a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a>
+      <a href="confidentialite.html" data-en="Privacy">Confidentialité</a>
+    </nav>
+    <div class="reglages"><div class="pill-toggle" role="group" aria-label="Langue" data-en-aria-label="Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button class="icon-btn theme-btn" type="button" aria-label="Basculer jour / nuit" data-en-aria-label="Switch day / night"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div>
+  </div>
+</footer>
+</body>
+</html>

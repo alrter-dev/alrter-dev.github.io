@@ -122,12 +122,14 @@ section.bloc > .wrap.duo { padding-block: 72px; }
 .fin h2 { max-width: 18em; }
 .fin p { color: var(--muted); margin-top: 10px; }
 
+/* le pied de page de l'accueil (refonte 7.3) */
 footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
-footer .wrap { padding-block: 34px 44px; display: grid; grid-template-columns: 1.2fr repeat(3, minmax(0, 1fr)); gap: 24px; }
-footer h4 { font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+footer .wrap { padding-block: 34px 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 36px; }
+footer .signature { margin-right: auto; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--fg); }
+footer .reglages { margin-top: 0; }
 
 @media (max-width: 960px) {
   nav.menu { display: none; }
@@ -139,11 +141,11 @@ footer a:hover { color: var(--fg); }
   .forts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .preuve .chiffres, .familles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .abord .wrap.grille { grid-template-columns: minmax(0, 1fr); }
-  footer .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 620px) {
   body { font-size: 16px; }
   header.top .btn-plein { display: none; }
+  footer .wrap { flex-direction: column; align-items: flex-start; }
   .portes, .ss .volets, .forts { grid-template-columns: minmax(0, 1fr); }
   section.bloc > .wrap { padding-block: 52px; }
   .porte, .volet { padding: 22px; }
@@ -214,18 +216,16 @@ section.bloc > .wrap.duo-ap { padding-block: 72px; }
   <div class="wrap">
     <a class="marque" href="index.html"><img alt="" src="assets/logo.png">Sailaware</a>
     <nav class="menu" id="menu" aria-label="Navigation principale" data-en-aria-label="Main navigation">
-      <a href="offshore.html">Offshore</a>
-      <a href="coastal.html">Coastal</a>
       <a href="features.html" data-en="Features">Fonctionnalités</a>
-      <a href="routing.html" data-en="Routing">Le routage</a>
-      <a href="sparring-skipper.html">Sparring Skipper</a>
-      <a href="about.html" aria-current="page" data-en="About">À propos</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="vision.html" data-en="Vision">Vision</a>
+      <a href="prix.html" data-en="Pricing and terms">Prix et conditions</a>
     </nav>
     <div class="outils" style="display:flex;gap:10px;align-items:center">
       <div class="pill-toggle" role="group" aria-label="Langue" data-en-aria-label="Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
       <button class="icon-btn theme-btn" type="button" aria-label="Basculer jour / nuit" data-en-aria-label="Switch day / night" title="Jour / Nuit" data-en-title="Day / Night"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
     </div>
-    <a class="btn btn-plein btn-petit" href="download.html#acces" data-en="Request access">Demander l'accès</a>
+    <a class="btn btn-plein btn-petit" href="download.html" data-en="Download">Télécharger</a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
@@ -311,10 +311,15 @@ section.bloc > .wrap.duo-ap { padding-block: 72px; }
 
 <footer>
   <div class="wrap">
-    <div><a class="marque" href="index.html" style="font-size:16px"><img alt="" src="assets/logo.png" style="width:24px;height:24px;border-radius:6px">Sailaware</a><p style="margin-top:12px" data-en="Navigation software for macOS and Windows.">Logiciel de navigation pour macOS et Windows.</p></div>
-    <div><h4 data-en="Explore">Naviguer</h4><ul><li><a href="offshore.html">Offshore</a></li><li><a href="coastal.html">Coastal</a></li><li><a href="features.html" data-en="Features">Fonctionnalités</a></li><li><a href="routing.html" data-en="Routing">Le routage</a></li></ul></div>
-    <div><h4 data-en="Get started">Commencer</h4><ul><li><a href="download.html#acces" data-en="Request access">Demander l'accès</a></li><li><a href="download.html" data-en="Download">Télécharger</a></li><li><a href="sparring-skipper.html">Sparring Skipper</a></li></ul></div>
-    <div><h4>Sailaware</h4><ul><li><a href="about.html" data-en="About and contact">À propos et contact</a></li><li><a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a></li><li><a href="confidentialite.html" data-en="Privacy">Confidentialité</a></li><li class="reglages"><div class="pill-toggle" role="group" aria-label="Langue" data-en-aria-label="Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button class="icon-btn theme-btn" type="button" aria-label="Basculer jour / nuit" data-en-aria-label="Switch day / night"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></li></ul></div>
+    <div class="signature"><a class="marque" href="index.html" style="font-size:16px"><img alt="" src="assets/logo.png" style="width:24px;height:24px;border-radius:6px">Sailaware</a></div>
+    <nav aria-label="Pied de page" data-en-aria-label="Footer">
+      <a href="nouveautes.html" data-en="What's new">Nouveautés</a>
+      <a href="about.html" data-en="About">À propos</a>
+      <a href="about.html#contact">Contact</a>
+      <a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a>
+      <a href="confidentialite.html" data-en="Privacy">Confidentialité</a>
+    </nav>
+    <div class="reglages"><div class="pill-toggle" role="group" aria-label="Langue" data-en-aria-label="Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button class="icon-btn theme-btn" type="button" aria-label="Basculer jour / nuit" data-en-aria-label="Switch day / night"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div>
   </div>
 </footer>
 

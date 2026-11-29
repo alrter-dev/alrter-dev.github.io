@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Roadmap — Sailaware">Roadmap — Sailaware</title>
+<meta name="description" content="Les prochaines étapes de Sailaware : la version mobile, Sparring Skipper, puis le Digital Twin." data-en-content="Sailaware's next steps: the mobile version, Sparring Skipper, then the Digital Twin.">
+<meta name="theme-color" content="#0E1822">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23bef264'/%3E%3Cg fill='none' stroke='%230E1822' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' transform='scale(0.72) translate(4.6 4.6)'%3E%3Cpath d='M2 20a2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1'/%3E%3Cpath d='M4 18 2 6l10 6 10-6-2 12'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roadmap — Sailaware">
+<meta property="og:description" content="Les prochaines étapes de Sailaware : la version mobile, Sparring Skipper, puis le Digital Twin.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<style>
+/* La roadmap (refonte 7.3, N+708) : l'ouverture de l'accueil, puis les trois étapes sur une ligne à puces (les puces
+   .etapes de la carte « Roadmap » de l'accueil, agrandies), puis la carte « Télécharger Sailaware » de l'accueil.
+   La carte du Tour de Corse et le bouton « Être prévenu » (avec son courriel préparé) sont ceux de sparring-skipper.html.
+   Les règles par taille d'écran sont dans des balises style à attribut media, plus bas. */
+
+/* l'ouverture : celle de l'accueil */
+.ouverture .wrap { padding-block: 60px 76px; }
+.ouverture .titre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 24px 56px; align-items: end; }
+.ouverture h1 { font-size: clamp(30px, 4.2vw, 58px); line-height: 1.05; font-weight: 700; letter-spacing: -.03em; margin-top: 14px; }
+.ouverture .chapeau { font-size: 19px; line-height: 1.5; color: var(--muted); }
+
+/* les trois étapes : la puce de l'étape 1 pleine, les autres cerclées, un fil fin entre elles */
+.feuille { list-style: none; margin: 0; padding: 0; }
+.etape { position: relative; padding: 0 0 88px 56px; }
+.etape:last-child { padding-bottom: 0; }
+.etape::before { content: ""; position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--accent); box-sizing: border-box; }
+.etape:first-child::before { background: var(--accent); }
+.etape:not(:last-child)::after { content: ""; position: absolute; left: 8.5px; top: 26px; bottom: 8px; width: 1px; background: var(--line-strong); }
+.etape .repere { line-height: 18px; }
+.etape h2 { margin-top: 12px; }
+.accroche { margin-top: 10px; font: 500 clamp(19px, 2vw, 22px)/1.35 var(--mono); color: var(--accent); }
+.texte { max-width: 46em; margin-top: 16px; color: var(--muted); }
+.cartes + .texte { margin-top: 30px; }
+.legende { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.cartes + .legende { margin-top: 20px; }
+
+/* les cartes des étapes : l'allure des cartes de l'accueil (.porte3) */
+.cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
+.cartes.cinq { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cartes.cinq > .carte { grid-column: span 2; }
+.cartes.cinq > .carte:nth-child(n+4) { grid-column: span 3; }
+.carte { display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.carte p { color: var(--muted); font-size: 16px; line-height: 1.45; }
+.carte .demande { color: var(--fg); line-height: 1.5; }
+.carte .rendu { padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; }
+
+/* l'exemple, le principe, l'appel */
+.exemple { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 26px; }
+.principe { font: 500 clamp(19px, 2vw, 22px)/1.4 var(--mono); }
+a.suite { display: inline-block; margin-top: 16px; font: 600 14px/1.3 var(--mono); color: var(--accent); text-decoration: none; }
+a.suite:hover { color: var(--accent-hover); }
+.appel { margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--line); }
+.appel p { color: var(--muted); }
+.appel .btn { margin-top: 20px; }
+
+/* la carte du Tour de Corse : ses règles, recopiées de sparring-skipper.html */
+.bulletin { margin: 0; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 14px; padding: 22px 24px; display: grid; gap: 12px; box-shadow: 0 30px 80px -40px rgb(0 0 0 / .6); }
+.b-tete { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font: 600 12px/1.3 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .08em; }
+.b-verdict { background: color-mix(in srgb, var(--accent) 10%, transparent); border-left: 3px solid var(--accent); border-radius: 6px; padding: 12px 14px; display: grid; gap: 4px; }
+.b-verdict b { font: 700 19px/1.25 var(--mono); }
+.b-verdict span { color: var(--muted); font-size: 15px; }
+.b-ligne { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px; font-size: 15px; color: var(--muted); }
+.b-ligne b { font: 600 15px/1.3 var(--mono); color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.b-ligne b u { text-decoration: none; }
+.b-pied { font: 500 12px/1.4 var(--mono); color: var(--dim); }
+.b-ligne b u { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.b-ligne b { text-decoration: none; }
+
+/* la fin : la carte « Télécharger Sailaware » de l'accueil, sur un tiers */
+.trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.porte3 { display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); }
+.porte3 h3 { font-size: 19px; }
+.telecharger { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.telecharger .eyebrow { color: inherit; opacity: .72; }
+.telecharger p { font-size: 16px; line-height: 1.45; }
+.telecharger .btn { margin-top: auto; align-self: flex-start; background: var(--on-accent); color: var(--accent); }
+.telecharger .btn:hover { opacity: .9; }
+
+/* pied de page */
+footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+footer .wrap { padding-block: 34px 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 36px; }
+footer .signature { margin-right: auto; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--fg); }
+footer .reglages { margin-top: 0; }
+</style>
+<style media="(max-width: 960px)">
+nav.menu { display: none; }
+nav.menu.ouvert { display: grid; position: absolute; top: 100%; left: 0; right: 0; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+nav.menu.ouvert a { padding-block: 14px; border-top: 1px solid var(--line); }
+.burger { display: inline-block; }
+.ouverture .titre { grid-template-columns: minmax(0, 1fr); }
+.ouverture h1 { font-size: clamp(30px, 7vw, 54px); }
+.cartes { grid-template-columns: minmax(0, 1fr); }
+.cartes.cinq { grid-template-columns: minmax(0, 1fr); }
+.cartes.cinq > .carte:nth-child(n) { grid-column: auto; }
+.exemple { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+.exemple > div:first-child { max-width: 560px; }
+.trois { grid-template-columns: minmax(0, 1fr); }
+</style>
+<style media="(max-width: 620px)">
+body { font-size: 16px; }
+header.top .btn-plein { display: none; }
+section.bloc > .wrap { padding-block: 52px; }
+.ouverture .wrap { padding-block: 34px 52px; }
+.ouverture h1 { font-size: clamp(28px, 8.4vw, 44px); }
+.ouverture .chapeau { font-size: 17px; }
+.etape { padding: 0 0 60px 30px; }
+.etape::before { width: 14px; height: 14px; }
+.etape:not(:last-child)::after { left: 6.5px; top: 21px; bottom: 6px; }
+.etape .repere { line-height: 14px; }
+.carte { padding: 22px; }
+.porte3 { padding: 22px; }
+footer .wrap { flex-direction: column; align-items: flex-start; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="index.html"><img alt="" src="assets/logo.png">Sailaware</a>
+    <nav class="menu" id="menu" aria-label="Navigation principale" data-en-aria-label="Main navigation">
+      <a href="features.html" data-en="Features">Fonctionnalités</a>
+      <a href="roadmap.html" aria-current="page">Roadmap</a>
+      <a href="vision.html" data-en="Vision">Vision</a>
+      <a href="prix.html" data-en="Pricing and terms">Prix et conditions</a>
+    </nav>
+    <div class="outils" style="display:flex;gap:10px;align-items:center">
+      <div class="pill-toggle" role="group" aria-label="Langue" data-en-aria-label="Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <button class="icon-btn theme-btn" type="button" aria-label="Basculer jour / nuit" data-en-aria-label="Switch day / night" title="Jour / Nuit" data-en-title="Day / Night"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </div>
+    <a class="btn btn-plein btn-petit" href="download.html" data-en="Download">Télécharger</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+
+<main id="haut">
+<section class="ouverture">
+  <div class="wrap">
+    <div class="titre">
+      <div>
+        <div class="eyebrow">Roadmap</div>
+        <h1 data-en="Next steps">Les prochaines étapes</h1>
+      </div>
+      <div>
+        <p class="chapeau" data-en="What comes after today's version, in order.">Ce qui vient après la version d'aujourd'hui, dans l'ordre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="etapes">
+  <div class="wrap">
+    <ol class="feuille">
+      <li class="etape">
+        <div class="eyebrow repere" data-en="Step 1">Étape 1</div>
+        <h2 data-en="The mobile version">La version mobile</h2>
+        <p class="texte" data-en="Sailaware on mobile, with your data shared across all your devices. A voyage prepared on the computer is there on board, on the mobile.">Sailaware sur mobile, avec vos données partagées entre tous vos appareils. Un voyage préparé sur l'ordinateur se retrouve à bord, sur le mobile.</p>
+        <p class="texte" data-en="A copy of your data is kept in your account; each device also keeps its own.">Une copie de vos données est gardée dans votre compte&#8239;; chaque appareil garde aussi la sienne.</p>
+      </li>
+
+      <li class="etape">
+        <div class="eyebrow repere" data-en="Step 2">Étape 2</div>
+        <h2 data-en="Sparring Skipper">Sparring Skipper</h2>
+        <p class="accroche" data-en="It prepares the trip with you.">Il prépare la navigation avec vous.</p>
+        <p class="texte" data-en="You ask a sailor's question. Sparring Skipper reads the weather situation, system by system, then answers like a weather router and a skipper: which way to go, where to anchor, when to decide.">Vous posez une question de navigateur. Sparring Skipper lit la situation météo, système par système, puis répond comme un routeur et un chef de bord&#8239;: par où passer, où mouiller, quand décider.</p>
+        <div class="cartes">
+          <article class="carte">
+            <span class="eyebrow">Smart Routing</span>
+            <h3 data-en="A passage">Un passage</h3>
+            <p class="demande" data-en="“I leave Barcelona for Marseille on Thursday: will it go, and which way?”">«&nbsp;Je pars de Barcelone pour Marseille jeudi&#8239;: est-ce que ça passe, et par où&#8239;?&nbsp;»</p>
+            <p class="rendu" data-en="The weather situation explained, the route assessed, its weak points, the options and the moment to decide.">La situation météo expliquée, la route jugée, ses fragilités, les options et le moment où décider.</p>
+          </article>
+          <article class="carte">
+            <span class="eyebrow">Smart Cruising</span>
+            <h3 data-en="A cruise">Une croisière</h3>
+            <p class="demande" data-en="“Leave Ajaccio on Saturday 3 October, be back by Monday 12 at the latest, beautiful sheltered anchorages, a port every three or four days, daytime legs.”">«&nbsp;Partir d'Ajaccio le samedi 3 octobre, rentrer au plus tard le lundi 12, de beaux mouillages abrités, un port tous les trois ou quatre jours, des étapes de jour.&nbsp;»</p>
+            <p class="rendu" data-en="A programme of legs, the best departure each day, the variants compared.">Un programme d'étapes, le meilleur départ de chaque jour, les variantes comparées.</p>
+          </article>
+          <article class="carte">
+            <span class="eyebrow">Smart Mooring</span>
+            <h3 data-en="An anchorage">Un mouillage</h3>
+            <p class="demande" data-en="“Will I sleep soundly in Girolata tonight?”">«&nbsp;Est-ce que je dors tranquille à Girolata cette nuit&#8239;?&nbsp;»</p>
+            <p class="rendu" data-en="Shelter hour by hour, the length of chain, the fallback anchorages.">L'abri heure par heure, la longueur de chaîne, les abris de repli.</p>
+          </article>
+        </div>
+        <p class="texte" data-en="Every answer has the same shape: one page for the crew, four pages for the skipper, then the detail.">Chaque réponse a la même forme&#8239;: une page pour l'équipage, quatre pages pour le skipper, puis le détail.</p>
+        <div class="exemple">
+          <div>
+            <figure class="bulletin" aria-label="Le verdict du Tour de Corse" data-en-aria-label="The verdict for the Tour of Corsica">
+              <div class="b-tete"><span data-en="Real example · Tour of Corsica">Exemple réel · Tour de Corse</span><span data-en="forecasts of 27/09/2026">prévisions du 27/09/2026</span></div>
+              <div class="b-verdict" data-en="<b>Go round by the south first.</b><span>It is the robust itinerary: it follows the east coast from port to port during the easterly blow, and reaches the west coast after the north-westerly.</span>"><b>Faire le tour par le sud d'abord.</b><span>C'est l'itinéraire robuste&#8239;: il longe la côte est de port en port pendant le coup d'est, et retrouve la côte ouest après le nord-ouest.</span></div>
+              <div class="b-ligne"><span>Distance</span><b data-en="<u>265</u> miles"><u>265</u> milles</b></div>
+              <div class="b-ligne"><span data-en="Time underway">Temps de route</span><b data-en="<u>54</u> h, <u>19</u> of them under engine"><u>54</u> h, dont <u>19</u> au moteur</b></div>
+              <div class="b-ligne"><span data-en="Nights">Nuits</span><b data-en="<u>9</u>, each with its fallback"><u>9</u>, chacune avec son repli</b></div>
+              <div class="b-ligne"><span data-en="Direction decided">Le sens se décide</span><b data-en="Friday <u>2</u>, evening">vendredi <u>2</u> au soir</b></div>
+              <div class="b-pied" data-en="Every underlined number comes from the computation, never from the AI.">Chaque chiffre souligné vient du calcul, jamais de l'IA.</div>
+            </figure>
+            <p class="legende" data-en="The answer to the cruise above, taken from the Sparring Skipper study (forecasts of 27 September 2026). It illustrates the method; it is not advice for real navigation.">La réponse à la croisière ci-dessus, tirée de l'étude de Sparring Skipper (prévisions du 27 septembre 2026). Elle illustre la méthode&#8239;; ce n'est pas un conseil pour une navigation réelle.</p>
+          </div>
+          <div>
+            <p class="principe" data-en="Algorithms compute; AI orchestrates. It invents no number: each one comes from the computation.">Les algorithmes calculent&#8239;; l'IA orchestre. Elle n'invente aucun chiffre&#8239;: chacun vient du calcul.</p>
+            <a class="suite" href="vision.html" data-en="The method, on the Vision page →">La méthode, sur la page Vision →</a>
+            <div class="appel">
+              <p data-en="Sparring Skipper is in preparation. Send us a message: you'll receive a single reply, on the day it opens.">Sparring Skipper est en préparation. Laissez votre adresse&#8239;: vous recevrez un seul message, le jour où il ouvre.</p>
+              <a class="btn btn-plein mail-prevenir" href="mailto:alrter@gmail.com" data-en="Get notified">Être prévenu</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="etape">
+        <div class="eyebrow repere" data-en="Step 3">Étape 3</div>
+        <h2 data-en="The Digital Twin">Le Digital Twin</h2>
+        <p class="accroche" data-en="A digital twin of your boat.">Un jumeau numérique de votre bateau.</p>
+        <p class="texte" data-en="It reproduces your boat's real behaviour in wind and sea: its speed, its heel, its response to the helm and to trim. Route calculation will use it, beyond the polar.">Il reproduit le comportement réel de votre bateau dans le vent et la mer&#8239;: sa vitesse, sa gîte, sa réponse à la barre et aux réglages. Le calcul de routage s'en servira, au-delà de la polaire.</p>
+        <div class="cartes cinq">
+          <article class="carte">
+            <h3 data-en="See your passage before you leave">Voir sa navigation avant de partir</h3>
+            <p data-en="The calculated route, replayed in 3D on the model of your boat, in the forecast wind and sea.">La route calculée, rejouée en 3D sur le modèle de votre bateau, dans le vent et la mer prévus.</p>
+          </article>
+          <article class="carte">
+            <h3 data-en="Trim your boat">Régler son bateau</h3>
+            <p data-en="The twin sails in the same wind and sea, its sails trimmed at best. The gap between your boat and its twin becomes a diagnosis, then advice: sheets, reefs, headsail.">Le jumeau navigue dans le même vent et la même mer, voiles réglées au mieux. L'écart entre votre bateau et son jumeau devient un diagnostic, puis un conseil&#8239;: écoutes, ris, voile d'avant.</p>
+          </article>
+          <article class="carte">
+            <h3 data-en="A crew member a few hours ahead">Un équipier qui a quelques heures d'avance</h3>
+            <p data-en="At sea, the twin sails ahead of the real boat: “in two hours, 28° of heel under this sail plan; take a reef before nightfall”. It also tells you how much of your boat's potential you are achieving, and what is holding it back: a dirty hull, a tired sail.">En mer, le jumeau navigue devant le bateau réel&#8239;: «&nbsp;dans deux heures, 28° de gîte sous cette toile&#8239;; prenez un ris avant la nuit&nbsp;». Il dit aussi quelle part du potentiel de votre bateau vous tenez, et ce qui le freine&#8239;: une carène sale, une voile fatiguée.</p>
+          </article>
+          <article class="carte">
+            <h3 data-en="The comfort and danger of a route">Le confort et la dangerosité d'une route</h3>
+            <p data-en="Before departure, the twin assesses a route: its comfort and its danger, calculated from the wind and sea conditions.">Le jumeau juge une route avant le départ&#8239;: son confort et sa dangerosité, calculés à partir des conditions de vent et de mer.</p>
+          </article>
+          <article class="carte">
+            <h3 data-en="Sail virtually">Naviguer en virtuel</h3>
+            <p data-en="Helm and trim a simulated boat in a realistic sea: short challenges, team challenges, flotilla rallies.">Barrer et régler un bateau simulé, dans une mer réaliste&#8239;: des défis courts, des défis à plusieurs, des rallyes en flottille.</p>
+          </article>
+        </div>
+        <p class="legende" data-en="The on-board functions will rely on the mobile version and on the boat's instruments.">Les fonctions à bord s'appuieront sur la version mobile et sur les instruments du bord.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="bloc" id="fin">
+  <div class="wrap">
+    <div class="trois">
+      <div class="porte3 telecharger">
+        <span class="eyebrow" data-en="Getting started">Pour commencer</span>
+        <h3 data-en="Download Sailaware">Télécharger Sailaware</h3>
+        <p data-en="The app is free, with every feature. For macOS and Windows. A nine-page getting-started guide, then your boat and your first voyage.">L'application gratuite, avec toutes ses fonctions. Pour macOS et Windows. Un guide de démarrage de neuf pages, puis votre bateau et votre premier voyage.</p>
+        <a class="btn" href="download.html" data-en="Download">Télécharger</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="signature"><a class="marque" href="index.html" style="font-size:16px"><img alt="" src="assets/logo.png" style="width:24px;height:24px;border-radius:6px">Sailaware</a></div>
+    <nav aria-label="Pied de page" data-en-aria-label="Footer">
+      <a href="nouveautes.html" data-en="What's new">Nouveautés</a>
+      <a href="about.html" data-en="About">À propos</a>
+      <a href="about.html#contact">Contact</a>
+      <a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a>
+      <a href="confidentialite.html" data-en="Privacy">Confidentialité</a>
+    </nav>
+    <div class="reglages"><div class="pill-toggle" role="group" aria-label="Langue" data-en-aria-label="Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button class="icon-btn theme-btn" type="button" aria-label="Basculer jour / nuit" data-en-aria-label="Switch day / night"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div>
+  </div>
+</footer>
+
+<script>
+/* « Être prévenu » : la fonction courriel() de sparring-skipper.html, recopiée telle quelle ; le courriel préparé
+   est refait dans la langue de la page à chaque changement de langue. */
+(function () {
+  function courriel() {
+    var sujet = SW.t("Sparring Skipper — être prévenu de l'ouverture", "Sparring Skipper — notify me at launch");
+    var corps = SW.t("Bonjour,\n\nPrévenez-moi quand Sparring Skipper ouvrira.\n\n- Mon programme (côtier, hauturier) : \n- Mon bateau : \n\nMerci !",
+                     "Hello,\n\nPlease let me know when Sparring Skipper opens.\n\n- My sailing (coastal, offshore): \n- My boat: \n\nThanks!");
+    document.querySelectorAll(".mail-prevenir").forEach(function (a) { a.setAttribute("href", "mailto:alrter@gmail.com?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(corps)); });
+  }
+  courriel(); document.addEventListener("langue", courriel);
+})();
+</script>
+</body>
+</html>

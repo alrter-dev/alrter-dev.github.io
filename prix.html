@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Pricing and terms — Sailaware">Prix et conditions — Sailaware</title>
+<meta name="description" content="L'application Sailaware est gratuite, sur ordinateur comme sur mobile ; seules les options seront payantes : la météo complète, Sparring Skipper et le Digital Twin." data-en-content="The Sailaware app is free, on computer and mobile alike; only the options will be paid: full weather, Sparring Skipper and the Digital Twin.">
+<meta name="theme-color" content="#0E1822">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23bef264'/%3E%3Cg fill='none' stroke='%230E1822' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' transform='scale(0.72) translate(4.6 4.6)'%3E%3Cpath d='M2 20a2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1'/%3E%3Cpath d='M4 18 2 6l10 6 10-6-2 12'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prix et conditions — Sailaware">
+<meta property="og:description" content="L'application Sailaware est gratuite, sur ordinateur comme sur mobile ; seules les options seront payantes : la météo complète, Sparring Skipper et le Digital Twin.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<style>
+/* Prix et conditions (refonte 7.3, N+708) : l'ouverture de l'accueil, puis le tableau des cinq niveaux, le prix juste,
+   les conditions, et la carte « Télécharger Sailaware » de l'accueil.
+   Les règles par taille d'écran sont dans des balises style à attribut media, plus bas. */
+
+/* l'ouverture : celle de l'accueil */
+.ouverture .wrap { padding-block: 60px 76px; }
+.ouverture .titre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 24px 56px; align-items: end; }
+.ouverture h1 { font-size: clamp(30px, 4.2vw, 58px); line-height: 1.05; font-weight: 700; letter-spacing: -.03em; margin-top: 14px; }
+.ouverture .chapeau { font-size: 19px; line-height: 1.5; color: var(--muted); }
+
+/* le tableau : la colonne des fonctions, puis une colonne par niveau. Sur téléphone, il défile de côté dans son cadre,
+   la première colonne restant fixe ; la page, elle, ne défile jamais de côté. */
+.tableau { position: relative; }
+.cadre-tableau { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table.niveaux { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 15px; line-height: 1.4; }
+.niveaux th, .niveaux td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; font-weight: 400; }
+.niveaux thead th { vertical-align: bottom; padding-block: 20px 16px; border-bottom-color: var(--line-strong); }
+.niveaux .nom { display: block; font: 700 15px/1.25 var(--mono); color: var(--fg); }
+.niveaux .prix { display: block; margin-top: 6px; font-size: 14px; color: var(--fg); }
+.niveaux .dispo { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--dim); }
+.niveaux .dispo.offert { color: var(--accent); }
+.niveaux thead th:first-child, .niveaux tbody th[scope="row"] { position: sticky; left: 0; z-index: 1; width: 32%; text-align: left; background: var(--surface); }
+.niveaux thead th:first-child { font: 500 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.niveaux tbody th[scope="row"] { color: var(--fg); }
+.niveaux tbody th[scope="row"] a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.niveaux tbody th[scope="row"] a:hover { color: var(--accent); }
+.niveaux .groupe th { padding-top: 26px; text-align: left; font: 600 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.niveaux .groupe th span { display: inline-block; position: sticky; left: 14px; }
+.niveaux tbody:last-child tr:last-child > * { border-bottom: 0; }
+.coche { width: 18px; height: 18px; vertical-align: middle; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.tiret { color: var(--dim); }
+.cache { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.sous-tableau { margin-top: 18px; color: var(--muted); font-size: 16px; }
+.sous-tableau a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.sous-tableau a:hover { color: var(--accent-hover); }
+
+/* les conditions : les puces de la carte « Vision » de l'accueil, puis les liens */
+.etapes { list-style: none; margin: 0; padding: 0; }
+.etapes li { position: relative; padding: 0 0 14px 24px; color: var(--muted); font-size: 16px; line-height: 1.4; }
+.etapes li:last-child { padding-bottom: 0; }
+.etapes li::before { content: ""; position: absolute; left: 0; top: .35em; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); box-sizing: border-box; }
+.etapes li:first-child { color: var(--fg); }
+.etapes li:first-child::before { background: var(--accent); }
+.etapes li:not(:last-child)::after { content: ""; position: absolute; left: 4.5px; top: calc(.35em + 13px); bottom: 2px; width: 1px; background: var(--line-strong); }
+.puces li, .puces li:first-child { color: var(--muted); }
+.puces li::before, .puces li:first-child::before { background: var(--accent); }
+.puces li:not(:last-child)::after { display: none; }
+a.suite { display: block; width: fit-content; margin-top: 12px; font: 600 14px/1.3 var(--mono); color: var(--accent); text-decoration: none; }
+a.suite:hover { color: var(--accent-hover); }
+.puces + a.suite { margin-top: 28px; }
+
+/* la fin : la carte « Télécharger Sailaware » de l'accueil, sur un tiers */
+.trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.porte3 { display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); }
+.porte3 h3 { font-size: 19px; }
+.telecharger { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.telecharger .eyebrow { color: inherit; opacity: .72; }
+.telecharger p { font-size: 16px; line-height: 1.45; }
+.telecharger .btn { margin-top: auto; align-self: flex-start; background: var(--on-accent); color: var(--accent); }
+.telecharger .btn:hover { opacity: .9; }
+
+/* pied de page */
+footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+footer .wrap { padding-block: 34px 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 36px; }
+footer .signature { margin-right: auto; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--fg); }
+footer .reglages { margin-top: 0; }
+</style>
+<style media="(max-width: 960px)">
+nav.menu { display: none; }
+nav.menu.ouvert { display: grid; position: absolute; top: 100%; left: 0; right: 0; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+nav.menu.ouvert a { padding-block: 14px; border-top: 1px solid var(--line); }
+.burger { display: inline-block; }
+.ouverture .titre { grid-template-columns: minmax(0, 1fr); }
+.ouverture h1 { font-size: clamp(30px, 7vw, 54px); }
+table.niveaux { table-layout: auto; }
+.trois { grid-template-columns: minmax(0, 1fr); }
+</style>
+<style media="(max-width: 620px)">
+body { font-size: 16px; }
+header.top .btn-plein { display: none; }
+section.bloc > .wrap { padding-block: 52px; }
+.ouverture .wrap { padding-block: 34px 52px; }
+.ouverture h1 { font-size: clamp(28px, 8.4vw, 44px); }
+.ouverture .chapeau { font-size: 17px; }
+/* le tableau défile dans son cadre : colonnes de largeur fixe, un filet après la colonne fixe, un dégradé au bord droit */
+table.niveaux { width: auto; font-size: 14px; }
+.niveaux th, .niveaux td { padding: 10px; }
+.niveaux thead th:first-child, .niveaux tbody th[scope="row"] { width: 150px; min-width: 150px; box-shadow: inset -1px 0 0 var(--line-strong); }
+.niveaux thead th:not(:first-child), .niveaux td { min-width: 108px; }
+.niveaux thead th:last-child, .niveaux td:last-child { min-width: 136px; padding-right: 38px; }
+.niveaux .groupe th span { left: 10px; }
+.tableau::after { content: ""; position: absolute; top: 1px; right: 1px; bottom: 1px; width: 32px; border-radius: 0 13px 13px 0; background: linear-gradient(to right, transparent, var(--surface)); pointer-events: none; }
+.porte3 { padding: 22px; }
+footer .wrap { flex-direction: column; align-items: flex-start; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="index.html"><img alt="" src="assets/logo.png">Sailaware</a>
+    <nav class="menu" id="menu" aria-label="Navigation principale" data-en-aria-label="Main navigation">
+      <a href="features.html" data-en="Features">Fonctionnalités</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="vision.html" data-en="Vision">Vision</a>
+      <a href="prix.html" aria-current="page" data-en="Pricing and terms">Prix et conditions</a>
+    </nav>
+    <div class="outils" style="display:flex;gap:10px;align-items:center">
+      <div class="pill-toggle" role="group" aria-label="Langue" data-en-aria-label="Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <button class="icon-btn theme-btn" type="button" aria-label="Basculer jour / nuit" data-en-aria-label="Switch day / night" title="Jour / Nuit" data-en-title="Day / Night"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </div>
+    <a class="btn btn-plein btn-petit" href="download.html" data-en="Download">Télécharger</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+
+<main id="haut">
+<section class="ouverture">
+  <div class="wrap">
+    <div class="titre">
+      <div>
+        <div class="eyebrow" data-en="Pricing and terms">Prix et conditions</div>
+        <h1 data-en="The app is free.">L'application est gratuite.</h1>
+      </div>
+      <div>
+        <p class="chapeau" data-en="On computer and mobile alike, with every feature. Only the options will be paid: full weather, Sparring Skipper and the Digital Twin.">Sur ordinateur comme sur mobile, avec toutes ses fonctions. Seules les options seront payantes&#8239;: la météo complète, Sparring Skipper et le Digital Twin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="niveaux">
+  <div class="wrap">
+    <div class="tete">
+      <div class="eyebrow" data-en="The levels">Les niveaux</div>
+      <h2 id="titre-niveaux" data-en="Five levels, each includes the one before.">Cinq niveaux, chacun comprend le précédent.</h2>
+    </div>
+    <div class="tableau">
+      <div class="cadre-tableau">
+        <table class="niveaux" aria-labelledby="titre-niveaux">
+          <thead>
+            <tr>
+              <th scope="col" data-en="Features">Fonctions</th>
+              <th scope="col"><span class="nom">Desktop</span><span class="prix" data-en="Free">Gratuit</span><span class="dispo" data-en="Available">Disponible</span></th>
+              <th scope="col"><span class="nom">Desktop &amp; Mobile</span><span class="prix" data-en="Free">Gratuit</span><span class="dispo" data-en="Coming">À venir</span></th>
+              <th scope="col"><span class="nom">Full Weather</span><span class="prix" data-en="Price TBD">Prix à définir</span><span class="dispo offert" data-en="Free until 31 March 2027">Gratuit jusqu'au 31 mars 2027</span></th>
+              <th scope="col"><span class="nom">Sparring Skipper</span><span class="prix" data-en="Price TBD">Prix à définir</span><span class="dispo" data-en="Coming">À venir</span></th>
+              <th scope="col"><span class="nom">Digital Twin</span><span class="prix" data-en="Price TBD">Prix à définir</span><span class="dispo" data-en="Coming">À venir</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="groupe"><th scope="rowgroup" colspan="6"><span data-en="The app">L'application</span></th></tr>
+            <tr><th scope="row"><a href="features.html#d-routage" data-en="Routing">Routage</a></th><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+            <tr><th scope="row"><a href="features.html#d-meteo" data-en="Weather">Météo</a></th><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+            <tr><th scope="row"><a href="features.html#d-cartes" data-en="Charts">Cartes</a></th><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+            <tr><th scope="row"><a href="features.html#d-instruments" data-en="Instruments">Instruments</a></th><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+            <tr><th scope="row"><a href="features.html#d-polaires" data-en="Polars">Polaires</a></th><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+            <tr><th scope="row"><a href="features.html#d-position" data-en="Position and astronomy">Position et astronomie</a></th><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+            <tr><th scope="row"><a href="features.html#d-veille" data-en="Watch and AIS">Veille et AIS</a></th><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+            <tr><th scope="row"><a href="features.html#d-voyages" data-en="Voyages and reports">Voyages et rapports</a></th><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+            <tr><th scope="row"><a href="features.html#d-echanges" data-en="Exchanges">Échanges</a></th><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+            <tr><th scope="row"><a href="features.html#d-quotidien" data-en="Everyday use">Au quotidien</a></th><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+          </tbody>
+          <tbody>
+            <tr class="groupe"><th scope="rowgroup" colspan="6"><span data-en="Mobile">Le mobile</span></th></tr>
+            <tr><th scope="row" data-en="The mobile version">La version mobile</th><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+            <tr><th scope="row" data-en="Your data shared across all your devices">Vos données partagées entre tous vos appareils</th><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+          </tbody>
+          <tbody>
+            <tr class="groupe"><th scope="rowgroup" colspan="6"><span data-en="Weather from the server">La météo du serveur</span></th></tr>
+            <tr><th scope="row" data-en="GFS, GFS-Wave, OSCAR and Sailaway">GFS, GFS-Wave, OSCAR et Sailaway</th><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+            <tr><th scope="row" data-en="All other models: ECMWF (IFS, AIFS, ECWAM), DWD (ICON-EU, ICON-D2, EWAM, GWAM), Météo-France (ARPEGE, AROME, MFWAM) and Copernicus currents">Tous les autres modèles&#8239;: ECMWF (IFS, AIFS, ECWAM), DWD (ICON-EU, ICON-D2, EWAM, GWAM), Météo-France (ARPEGE, AROME, MFWAM) et les courants de Copernicus</th><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+          </tbody>
+          <tbody>
+            <tr class="groupe"><th scope="rowgroup" colspan="6"><span data-en="Sparring Skipper">Sparring Skipper</span></th></tr>
+            <tr><th scope="row" data-en="Smart Routing: a passage assessed, its options and the moment to decide">Smart Routing&#8239;: un passage jugé, ses options et le moment de décider</th><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+            <tr><th scope="row" data-en="Smart Cruising: a cruise in legs, the best departure each day">Smart Cruising&#8239;: une croisière en étapes, le meilleur départ de chaque jour</th><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+            <tr><th scope="row" data-en="Smart Mooring: an anchorage's shelter, hour by hour">Smart Mooring&#8239;: l'abri d'un mouillage, heure par heure</th><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+          </tbody>
+          <tbody>
+            <tr class="groupe"><th scope="rowgroup" colspan="6"><span data-en="Digital Twin">Digital Twin</span></th></tr>
+            <tr><th scope="row" data-en="See your passage before you leave">Voir sa navigation avant de partir</th><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+            <tr><th scope="row" data-en="Trim your boat">Régler son bateau</th><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+            <tr><th scope="row" data-en="A crew member a few hours ahead">Un équipier qui a quelques heures d'avance</th><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+            <tr><th scope="row" data-en="The comfort and danger of a route">Le confort et la dangerosité d'une route</th><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+            <tr><th scope="row" data-en="Sail virtually">Naviguer en virtuel</th><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><span class="tiret" aria-hidden="true">—</span><span class="cache" data-en="not included">non compris</span></td><td><svg class="coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="cache" data-en="included">compris</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="sous-tableau" data-en="The mobile version, Sparring Skipper and the Digital Twin will arrive in that order: <a href='roadmap.html'>see the Roadmap →</a>">La version mobile, Sparring Skipper et le Digital Twin arriveront dans cet ordre&#8239;: <a href="roadmap.html">voir la Roadmap →</a></p>
+  </div>
+</section>
+
+<section class="bloc" id="prix-juste">
+  <div class="wrap">
+    <div class="tete">
+      <div class="eyebrow" data-en="A fair price">Le prix juste</div>
+      <h2 data-en="What is paid, and why.">Ce qui est payant, et pourquoi.</h2>
+      <p data-en="The app is free, with every feature; the mobile version will be too. On the computer, it works without a network and opens your own GRIB files.">L'application est gratuite, avec toutes ses fonctions&#8239;; la version mobile le sera aussi. Sur l'ordinateur, elle fonctionne sans réseau et ouvre vos propres fichiers GRIB.</p>
+      <p data-en="Only the options will be paid: full weather, Sparring Skipper and the Digital Twin. Their price will follow the complexity of each.">Seules les options seront payantes&#8239;: la météo complète, Sparring Skipper et le Digital Twin. Leur prix suivra la complexité de chacune.</p>
+      <p data-en="Full weather is included free for every account until 31 March 2027. After that, its price will stay low: the major models come from public weather services (NOAA, ECMWF, DWD, Météo-France) and from Copernicus, which distribute them as open data. Only preparing and serving them has a cost.">La météo complète est offerte à tous les comptes jusqu'au 31 mars 2027. Ensuite, son prix restera réduit&#8239;: les grands modèles viennent de services météorologiques publics (la NOAA, l'ECMWF, le DWD, Météo-France) et de Copernicus, qui les diffusent en données ouvertes. Seuls leur préparation et leur service ont un coût.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="conditions">
+  <div class="wrap">
+    <div class="tete">
+      <div class="eyebrow" data-en="Terms">Les conditions</div>
+      <h2 data-en="What applies today.">Ce qui s'applique aujourd'hui.</h2>
+    </div>
+    <ul class="etapes puces">
+      <li data-en="An account, by e-mail address and code, to receive weather from the server.">Un compte, par adresse e-mail et code, pour recevoir la météo du serveur.</li>
+      <li data-en="Each account can make up to 50 weather downloads and 4 GB per day.">Chaque compte peut faire jusqu'à 50 téléchargements de météo et 4 Go par jour.</li>
+    </ul>
+    <a class="suite" href="confidentialite.html" data-en="Your data, what is kept and for how long: the Privacy page →">Vos données, ce qui est gardé et combien de temps&#8239;: la page Confidentialité →</a>
+    <a class="suite" href="mentions-legales.html" data-en="Legal notice →">Les mentions légales →</a>
+  </div>
+</section>
+
+<section class="bloc" id="fin">
+  <div class="wrap">
+    <div class="trois">
+      <div class="porte3 telecharger">
+        <span class="eyebrow" data-en="Getting started">Pour commencer</span>
+        <h3 data-en="Download Sailaware">Télécharger Sailaware</h3>
+        <p data-en="The app is free, with every feature. For macOS and Windows. A nine-page getting-started guide, then your boat and your first voyage.">L'application gratuite, avec toutes ses fonctions. Pour macOS et Windows. Un guide de démarrage de neuf pages, puis votre bateau et votre premier voyage.</p>
+        <a class="btn" href="download.html" data-en="Download">Télécharger</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="signature"><a class="marque" href="index.html" style="font-size:16px"><img alt="" src="assets/logo.png" style="width:24px;height:24px;border-radius:6px">Sailaware</a></div>
+    <nav aria-label="Pied de page" data-en-aria-label="Footer">
+      <a href="nouveautes.html" data-en="What's new">Nouveautés</a>
+      <a href="about.html" data-en="About">À propos</a>
+      <a href="about.html#contact">Contact</a>
+      <a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a>
+      <a href="confidentialite.html" data-en="Privacy">Confidentialité</a>
+    </nav>
+    <div class="reglages"><div class="pill-toggle" role="group" aria-label="Langue" data-en-aria-label="Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button class="icon-btn theme-btn" type="button" aria-label="Basculer jour / nuit" data-en-aria-label="Switch day / night"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div>
+  </div>
+</footer>
+</body>
+</html>
