@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title data-en="Sailaware — Sky above. Wind abeam. Sea ahead.">Sailaware — Sky above. Wind abeam. Sea ahead.</title>
+<title data-en="Sailaware — navigation and routing software">Sailaware — logiciel de navigation et de routage</title>
 <meta name="description" content="Sailaware, logiciel de navigation pour macOS et Windows : routage météo, fichiers GRIB, instruments du bord, alarmes et point astral, du grand large au mouillage." data-en-content="Sailaware, navigation software for macOS and Windows: weather routing, GRIB files, onboard instruments, alarms and celestial fix, from the open ocean to the anchorage.">
 <meta name="theme-color" content="#0E1822">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23bef264'/%3E%3Cg fill='none' stroke='%230E1822' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' transform='scale(0.72) translate(4.6 4.6)'%3E%3Cpath d='M2 20a2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1'/%3E%3Cpath d='M4 18 2 6l10 6 10-6-2 12'/%3E%3C/g%3E%3C/svg%3E">
@@ -15,318 +15,279 @@
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 <script src="assets/scenes.js"></script>
+<script src="assets/maquettes/vent-atlantique.js"></script>
 <script src="assets/maquettes.js"></script>
+<script src="assets/maquettes/routage.js"></script>
 <script src="assets/maquettes/instruments.js"></script>
 <style>
-/* appel final */
-.fin .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; padding-block: 64px; }
-.fin h2 { max-width: 18em; }
-.fin p { color: var(--muted); margin-top: 10px; }
+/* L'accueil (refonte 7.3, N+707) : la devise et une grande carte, trois usages, trois portes.
+   Les dessins sont ceux du site (assets/maquettes.js et assets/maquettes/*.js, sur les côtes de scenes.js).
+   Les règles par taille d'écran sont dans des balises style à attribut media, plus bas. */
 
+/* l'ouverture : la phrase, puis la grande carte */
+.ouverture .wrap { padding-block: 60px 76px; }
+.ouverture .titre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 24px 56px; align-items: end; }
+.ouverture h1 { font-size: clamp(30px, 4.2vw, 58px); line-height: 1.05; font-weight: 700; letter-spacing: -.03em; margin-top: 14px; }
+.ouverture .chapeau { font-size: 19px; line-height: 1.5; color: var(--muted); }
+.ouverture .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 22px; }
+.grande-carte { margin: 44px 0 0; }
+.grande-carte .ecran-maquette { box-shadow: 0 50px 120px -60px rgb(0 0 0 / .9); }
+.grande-carte figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px 28px; margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.grande-carte figcaption > span { flex: 1 1 420px; max-width: 46em; }
+.rejouer { display: inline-flex; align-items: center; gap: 7px; font: 600 13px/1 var(--mono); color: var(--accent); background: none; border: 0; padding: 4px 0; cursor: pointer; white-space: nowrap; }
+.rejouer svg { width: 15px; height: 15px; }
+.rejouer:hover { color: var(--accent-hover); }
+
+/* trois marins, trois histoires : une image du site, un récit, les fonctions qu'il emploie */
+.histoires .tete { margin-bottom: 56px; max-width: none; }
+.histoires .tete h2 { font-size: clamp(28px, 3.8vw, 44px); }
+.histoire { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 52px; align-items: center; }
+.histoire + .histoire { margin-top: 84px; }
+.histoire.inverse { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.histoire.inverse .ecran-maquette { order: 2; }
+.recit .qui { font: 600 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.recit h3 { font-size: clamp(23px, 2.4vw, 29px); line-height: 1.2; margin-top: 10px; }
+.recit p { color: var(--muted); margin-top: 14px; }
+.fonctions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+.fonctions .lib { flex-basis: 100%; font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 2px; }
+.fonctions a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px 7px 9px; border: 1px solid var(--line-strong); border-radius: 999px; font: 600 13px/1.2 var(--mono); text-decoration: none; color: var(--fg); }
+.fonctions a:hover { border-color: var(--accent); }
+.fonctions svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
+
+/* trois portes */
+.trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.porte3 { display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); }
+a.porte3:hover { border-color: var(--line-strong); }
+.porte3 h3 { font-size: 19px; }
+.porte3 .suite { margin-top: auto; padding-top: 6px; font: 600 14px/1 var(--mono); color: var(--accent); }
+.etapes { list-style: none; margin: 0; padding: 0; }
+.etapes li { position: relative; padding: 0 0 14px 24px; color: var(--muted); font-size: 16px; line-height: 1.4; }
+.etapes li:last-child { padding-bottom: 0; }
+.etapes li::before { content: ""; position: absolute; left: 0; top: .35em; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); box-sizing: border-box; }
+.etapes li:first-child { color: var(--fg); }
+.etapes li:first-child::before { background: var(--accent); }
+.etapes li:not(:last-child)::after { content: ""; position: absolute; left: 4.5px; top: calc(.35em + 13px); bottom: 2px; width: 1px; background: var(--line-strong); }
+/* les principes : les mêmes puces que la roadmap, sans le fil qui relie des étapes */
+.puces li, .puces li:first-child { color: var(--muted); }
+.puces li::before, .puces li:first-child::before { background: var(--accent); }
+.puces li:not(:last-child)::after { display: none; }
+.telecharger { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.telecharger .eyebrow { color: inherit; opacity: .72; }
+.telecharger p { font-size: 16px; line-height: 1.45; }
+.telecharger .btn { margin-top: auto; align-self: flex-start; background: var(--on-accent); color: var(--accent); }
+.telecharger .btn:hover { opacity: .9; }
+
+/* pied de page */
 footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
-footer .wrap { padding-block: 34px 44px; display: grid; grid-template-columns: 1.2fr repeat(3, minmax(0, 1fr)); gap: 24px; }
-footer h4 { font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+footer .wrap { padding-block: 34px 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 36px; }
+footer .signature { margin-right: auto; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--fg); }
-
-@media (max-width: 960px) {
-  nav.menu { display: none; }
-  nav.menu.ouvert { display: grid; position: absolute; top: 100%; left: 0; right: 0; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-  nav.menu.ouvert a { padding-block: 14px; border-top: 1px solid var(--line); }
-  .burger { display: inline-block; }
-  header.top .langue { display: none; }
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-block: 40px; }
-  .forts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .preuve .chiffres, .familles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .abord .wrap.grille { grid-template-columns: minmax(0, 1fr); }
-  footer .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 620px) {
-  body { font-size: 16px; }
-  header.top .btn-plein { display: none; }
-  .portes, .ss .volets, .forts { grid-template-columns: minmax(0, 1fr); }
-  section.bloc > .wrap { padding-block: 52px; }
-  .porte, .volet { padding: 22px; }
-  .instruments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .instr.large { grid-column: span 2; }
-}
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+footer .reglages { margin-top: 0; }
+</style>
+<style media="(max-width: 960px)">
+nav.menu { display: none; }
+nav.menu.ouvert { display: grid; position: absolute; top: 100%; left: 0; right: 0; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+nav.menu.ouvert a { padding-block: 14px; border-top: 1px solid var(--line); }
+.burger { display: inline-block; }
+.ouverture .titre { grid-template-columns: minmax(0, 1fr); }
+.ouverture h1 { font-size: clamp(30px, 7vw, 54px); }
+.histoire, .histoire.inverse { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+.histoire.inverse .ecran-maquette { order: 0; }
+.trois { grid-template-columns: minmax(0, 1fr); }
+</style>
+<style media="(max-width: 620px)">
+body { font-size: 16px; }
+header.top .btn-plein { display: none; }
+section.bloc > .wrap { padding-block: 52px; }
+.ouverture .wrap { padding-block: 34px 52px; }
+.ouverture h1 { font-size: clamp(28px, 8.4vw, 44px); }
+.ouverture .chapeau { font-size: 17px; }
+.grande-carte { margin-top: 28px; }
+.grande-carte figcaption { font-size: 14px; }
+.histoires .tete { margin-bottom: 36px; }
+.histoire + .histoire { margin-top: 56px; }
+.porte3 { padding: 22px; }
+footer .wrap { flex-direction: column; align-items: flex-start; }
 </style>
 </head>
 <body>
+<!-- les icônes des domaines, les mêmes que l'index de la page Fonctionnalités -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-meteo" viewBox="0 0 34 34"><path d="M4 12 h 17 a 4 4 0 1 0 -4 -4"/><path d="M4 18 h 22 a 4 4 0 1 1 -4 4"/><path d="M4 24 h 10"/></symbol>
+  <symbol id="i-routage" viewBox="0 0 34 34"><path d="M6 28 L 14 6 M 6 28 L 22 9 M 6 28 L 28 16 M 6 28 L 29 25" opacity=".55"/><path d="M6 28 C 14 20, 18 14, 22 9" stroke-width="2.6"/></symbol>
+  <symbol id="i-veille" viewBox="0 0 34 34"><path d="M9 24 V 15 a 8 8 0 0 1 16 0 v 9 z"/><path d="M6 24 h 22 M 15 28 h 4"/></symbol>
+  <symbol id="i-position" viewBox="0 0 34 34"><path d="M6 8 L 17 28 L 28 8"/><path d="M6 8 Q 17 3 28 8"/><path d="M17 28 L 23 10"/><circle cx="17" cy="28" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-polaires" viewBox="0 0 34 34"><path d="M17 4 v 26" opacity=".5"/><path d="M17 6 C 27 9, 30 18, 25 26 C 22 29, 19 29, 17 28"/><path d="M17 11 C 23 13, 25 19, 22 24" opacity=".6"/></symbol>
+  <symbol id="i-instruments" viewBox="0 0 34 34"><rect x="4" y="5" width="12" height="10" rx="2"/><rect x="18" y="5" width="12" height="10" rx="2"/><rect x="4" y="19" width="26" height="10" rx="2"/></symbol>
+</svg>
+
 <header class="top">
   <div class="wrap">
     <a class="marque" href="index.html"><img alt="" src="assets/logo.png">Sailaware</a>
     <nav class="menu" id="menu" aria-label="Navigation principale" data-en-aria-label="Main navigation">
-      <a href="offshore.html">Offshore</a>
-      <a href="coastal.html">Coastal</a>
       <a href="features.html" data-en="Features">Fonctionnalités</a>
-      <a href="routing.html" data-en="Routing">Le routage</a>
-      <a href="sparring-skipper.html">Sparring Skipper</a>
-      <a href="about.html" data-en="About">À propos</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="principes.html" data-en="Principles">Principes</a>
+      <a href="prix.html" data-en="Pricing and terms">Prix et conditions</a>
     </nav>
     <div class="outils" style="display:flex;gap:10px;align-items:center">
       <div class="pill-toggle" role="group" aria-label="Langue" data-en-aria-label="Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
       <button class="icon-btn theme-btn" type="button" aria-label="Basculer jour / nuit" data-en-aria-label="Switch day / night" title="Jour / Nuit" data-en-title="Day / Night"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
     </div>
-    <a class="btn btn-plein btn-petit" href="download.html#acces" data-en="Request access">Demander l'accès</a>
+    <a class="btn btn-plein btn-petit" href="download.html" data-en="Download">Télécharger</a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
 
 <main id="haut">
-<section class="hero">
+<section class="ouverture">
   <div class="wrap">
-    <div>
-      <div class="eyebrow" data-en="Navigation software · macOS and Windows">Logiciel de navigation · macOS et Windows</div>
-      <h1 class="baseline"><span>Sky above.</span> <span>Wind abeam.</span> <em>Sea ahead.</em></h1>
-      <p class="chapeau" data-en="The sky and its weather, the wind and your boat, the sea and your route: Sailaware brings together on a single screen what a navigator watches on board, from the open ocean to the anchorage, so you can decide with confidence.">Le ciel et sa météo, le vent et votre bateau, la mer et votre route : Sailaware réunit sur un seul écran ce que le navigateur regarde à bord, du grand large au mouillage, pour décider en confiance.</p>
-      <div class="actions">
-        <a class="btn btn-plein" href="download.html#acces" data-en="Request access">Demander l'accès</a>
-        <a class="btn btn-trait" href="#portes" data-en="See what it does">Voir ce qu'il fait</a>
+    <div class="titre">
+      <div>
+        <div class="eyebrow" data-en="Navigation and routing software · macOS and Windows">Logiciel de navigation et de routage · macOS et Windows</div>
+        <h1>Sky above.<br>Wind abeam.<br>Sea ahead.</h1>
       </div>
-      <div class="faits"><span data-en="Invitation-only beta">Bêta sur invitation</span><span data-en="Works offline">Fonctionne sans réseau</span><span>Français · English</span></div>
-    </div>
-    <div class="scene">
-      <div class="onglets" role="tablist" aria-label="Exemples de routage" data-en-aria-label="Routing examples">
-        <div class="paquet"><span class="groupe">Coastal</span>
-        <button type="button" role="tab" id="o-morbihan" aria-selected="true" data-en="Gulf of Morbihan">Golfe du Morbihan</button>
-        <button type="button" role="tab" id="o-corfou" aria-selected="false">Marseille → Split</button></div>
-        <div class="paquet"><span class="groupe">Offshore</span>
-        <button type="button" role="tab" id="o-new-york" aria-selected="false">Lorient → New York</button>
-        <button type="button" role="tab" id="o-papeete" aria-selected="false" data-en="New Zealand → Papeete">Nouvelle-Zélande → Papeete</button></div>
+      <div>
+        <p class="chapeau" data-en="Sailaware brings weather, route calculation, onboard instruments and watchkeeping together on one screen. It works without a network.">Sailaware réunit la météo, le calcul de route, les instruments du bord et la veille sur un seul écran. Il fonctionne sans réseau.</p>
+        <div class="actions">
+          <a class="btn btn-plein" href="download.html" data-en="Download">Télécharger</a>
+        </div>
       </div>
-      <figure class="ecran">
-        <canvas id="eventail" width="600" height="400" aria-label="Les isochrones partent dans toutes les directions, contournent les îles et passent les détroits, puis la route la plus rapide apparaît" data-en-aria-label="The isochrones spread out in every direction, round the islands and slip through the straits, then the fastest route appears"></canvas>
-        <figcaption class="legende"><b id="leg-t"></b><span id="leg-p"></span></figcaption>
-      </figure>
-      <p class="avert" id="leg-s" hidden></p>
     </div>
+    <figure class="grande-carte">
+      <div class="ecran-maquette" id="carte-ouverture" role="img" aria-label="La carte pendant un vrai calcul de Marseille à Split : les isochrones, la route la plus rapide et le haut du tableau de route" data-en-aria-label="The chart during a real computation from Marseille to Split: the isochrones, the fastest route and the top of the route sheet"></div>
+      <figcaption>
+        <span data-en="A real Sailaware calculation, from Marseille to Split: the isochrones unfold, then the fastest route appears. It goes through the Strait of Bonifacio and the Strait of Messina.">Un calcul réel de Sailaware, de Marseille à Split&#8239;: les isochrones se déploient, puis la route la plus rapide apparaît. Elle passe par les bouches de Bonifacio et le détroit de Messine.</span>
+        <button class="rejouer" id="rejouer" type="button"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 17 a 11 11 0 1 1 -3.2 -7.8"/><path d="M28 6 v 5 h -5"/></svg><span data-en="Replay the computation">Revoir le calcul</span></button>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="bloc esprit" id="esprit">
+<section class="bloc histoires" id="histoires">
   <div class="wrap">
     <div class="tete">
-      <div class="eyebrow" data-en="The spirit of Sailaware">L'esprit de Sailaware</div>
-      <h2 data-en="Three lookouts, one screen.">Trois regards, un seul écran.</h2>
-      <p data-en="A good watch means one eye on the sky, another on the wind and the boat, the last on the sea ahead of the bow. Sailaware is built the same way: everything that matters on board, together, readable at a glance, to sail safe and fast.">Un bon quart, c'est un œil sur le ciel, un autre sur le vent et le bateau, le dernier sur la mer devant l'étrave. Sailaware est pensé de la même façon : tout ce qui compte à bord, réuni, lisible d'un regard, pour naviguer sûr et vite.</p>
+      <div class="eyebrow" data-en="Uses">Usages</div>
+      <h2 data-en="Offshore, coastal, racing.">Au&nbsp;large, à&nbsp;la&nbsp;côte, en&nbsp;régate.</h2>
     </div>
-    <div class="souffles">
-      <article class="souffle">
-        <svg class="vue" viewBox="0 0 300 140" aria-hidden="true">
-          <defs><linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea-deep)"/><stop offset="1" stop-color="var(--sea)"/></linearGradient></defs>
-          <rect width="300" height="140" fill="url(#ciel)"/>
-          <g fill="var(--fg)"><circle cx="40" cy="26" r="1.6"/><circle cx="72" cy="18" r="1.2" opacity=".7"/><circle cx="118" cy="30" r="1.1" opacity=".6"/><circle cx="262" cy="22" r="1.4"/><circle cx="236" cy="44" r="1" opacity=".6"/><circle cx="20" cy="62" r="1" opacity=".5"/><circle cx="150" cy="14" r="1.3" opacity=".8"/></g>
-          <g stroke="var(--accent)" stroke-width="1.2" fill="none" opacity=".9"><polyline points="182,30 200,24 218,30 230,44 252,50 262,66 244,74"/></g>
-          <g fill="var(--accent)"><circle cx="182" cy="30" r="2.4"/><circle cx="200" cy="24" r="2.2"/><circle cx="218" cy="30" r="2.2"/><circle cx="230" cy="44" r="2.4"/><circle cx="252" cy="50" r="2.2"/><circle cx="262" cy="66" r="2.4"/><circle cx="244" cy="74" r="2.2"/></g>
-          <g stroke="var(--iso)" fill="none" stroke-width="1.3" opacity=".85"><path d="M-10 118 C 60 86, 120 130, 190 100 S 290 92, 320 104"/><path d="M-10 132 C 70 104, 130 146, 200 116 S 290 110, 320 120" opacity=".6"/><path d="M-10 104 C 50 70, 110 112, 180 84 S 290 76, 320 88" opacity=".4"/></g>
-          <g stroke="var(--fg)" stroke-width="1.4" fill="none" stroke-linecap="round"><path d="M70 70 l 26 -10 m -26 10 l -4 -9 m 9 5.5 l -4 -9"/><path d="M118 82 l 26 -10 m -26 10 l -4 -9"/></g>
-        </svg>
-        <div class="texte"><h3>Sky above.</h3><p data-en="Weather made clear: wind, waves and current from the models on the chart, with a timeline to sweep through the hours. And the stars to fix your position when the GPS goes quiet.">La météo comprise : vent, vagues et courant des modèles sur la carte, une frise pour balayer les heures. Et les étoiles pour faire le point quand le GPS se tait.</p></div>
-      </article>
-      <article class="souffle">
-        <svg class="vue" viewBox="0 0 300 140" aria-hidden="true">
-          <rect width="300" height="140" fill="var(--sea)"/>
-          <g stroke="var(--iso)" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"><path d="M20 46 h 70 m -9 -6 l 9 6 l -9 6"/><path d="M8 72 h 82 m -9 -6 l 9 6 l -9 6"/><path d="M20 98 h 70 m -9 -6 l 9 6 l -9 6"/></g>
-          <path d="M190 22 C 204 40, 206 84, 200 122 L 180 122 C 174 84, 176 40, 190 22 Z" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="1.4"/>
-          <path d="M190 40 C 214 58, 218 84, 210 104" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
-          <line x1="190" y1="40" x2="190" y2="108" stroke="var(--fg)" stroke-width="1" opacity=".6"/>
-          <g fill="none" stroke="var(--dim)" stroke-width="1" stroke-dasharray="3 3"><circle cx="190" cy="72" r="44"/><circle cx="190" cy="72" r="62" opacity=".6"/></g>
-          <path d="M190 72 L 254 44" stroke="var(--mag, #E879F9)" stroke-width="2" stroke-linecap="round" opacity=".9"/>
-          <text x="258" y="40" font-family="var(--mono)" font-size="11" fill="var(--fg)">99 %</text>
-        </svg>
-        <div class="texte"><h3>Wind abeam.</h3><p data-en="The boat at its best: its instruments, its polar and its live performance, on a grid you arrange your own way.">Le bateau à son meilleur : ses instruments, sa polaire et sa performance en direct, sur une grille que vous composez à votre main.</p></div>
-      </article>
-      <article class="souffle">
-        <svg class="vue" viewBox="0 0 300 140" aria-hidden="true">
-          <defs><linearGradient id="mer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea-deep)"/><stop offset=".36" stop-color="var(--sea-deep)"/><stop offset=".37" stop-color="var(--sea)"/><stop offset="1" stop-color="var(--surface)"/></linearGradient></defs>
-          <rect width="300" height="140" fill="url(#mer)"/>
-          <line x1="0" y1="51" x2="300" y2="51" stroke="var(--dim)" stroke-width="1"/>
-          <g stroke="var(--iso)" fill="none" stroke-width="1.2" opacity=".75"><path d="M60 140 Q 150 70 240 140"/><path d="M90 140 Q 150 90 210 140" opacity=".8"/><path d="M30 140 Q 150 54 270 140" opacity=".5"/></g>
-          <path d="M150 140 C 150 112, 176 92, 196 72 S 214 56, 218 52" fill="none" stroke="var(--route)" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="218" cy="51" r="4" fill="none" stroke="var(--route)" stroke-width="2"/>
-          <path d="M150 138 l -7 0 l 7 -16 l 7 16 z" fill="var(--fg)"/>
-          <text x="208" y="42" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--fg)" data-en="arrival 06:40">arrivée 06:40</text>
-        </svg>
-        <div class="texte"><h3>Sea ahead.</h3><p data-en="Seeing far: the fastest route to port, the passage times, the course to steer for the helm, the AIS watch and the anchor alarm.">Voir loin : la route la plus rapide jusqu'au port, les heures de passage, le cap à tenir pour le barreur, la veille AIS et l'alarme de mouillage.</p></div>
-      </article>
-    </div>
-  </div>
-</section>
 
-<section class="bloc" id="portes">
-  <div class="wrap">
-    <div class="tete">
-      <div class="eyebrow" data-en="How do you sail?">Vous naviguez comment ?</div>
-      <h2 data-en="Offshore or along the coast, the same rigour.">Au large ou à la côte, la même rigueur.</h2>
-    </div>
-    <div class="portes">
-      <article class="porte">
-        <canvas class="vignette" data-scene="new-york" width="600" height="300" aria-label="Les isochrones et la route de Lorient à New York" data-en-aria-label="The isochrones and the route from Lorient to New York"></canvas>
-        <div class="corps">
-          <div class="nom"><span>Offshore</span><small data-en="open ocean">au large</small></div>
-          <p class="pour" data-en="For offshore sailors and long-distance cruisers preparing a passage.">Pour les navigateurs hauturiers et les grands croisiéristes qui préparent une traversée.</p>
-          <div class="cases">
-            <div class="case"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 26 L 22 10"/><path d="M22 10 l 6 4 M 18 14 l 6 4 M 14 18 l 4 3"/></svg><span data-en="Wind from GRIB files">Le vent des fichiers GRIB</span></div>
-            <div class="case"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="27" r="2.5"/><path d="M9 25 C 16 14, 14 10, 26 7"/><circle cx="27" cy="7" r="3"/><path d="M5 18 Q 14 8 24 4" stroke-dasharray="2 3" opacity=".6"/></svg><span data-en="Routing on the weather">La route sur la météo</span></div>
-            <div class="case"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="17" cy="17" r="12"/><path d="M17 10 v 7 l 5 3"/></svg><span data-en="Passage times">Les heures de passage</span></div>
-            <div class="case"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M17 4 l 3.6 8.4 l 9 .8 l -6.8 6 l 2 8.8 l -7.8 -4.6 l -7.8 4.6 l 2 -8.8 l -6.8 -6 l 9 -.8 z"/></svg><span data-en="Celestial fix">Le point astral</span></div>
-          </div>
-          <a class="suite" href="offshore.html" data-en="Sailing offshore →">Naviguer au large →</a>
+    <article class="histoire">
+      <figure class="ecran-maquette" data-maquette="meteo" role="img" aria-label="La carte avec le vent d'un vrai fichier météo sur l'Atlantique Nord, la frise du temps en bas et le widget Météo ouvert" data-en-aria-label="The chart with wind from a real weather file over the North Atlantic, the timeline at the bottom and the Weather widget open"></figure>
+      <div class="recit">
+        <div class="qui" data-en="Offshore sailing">Navigation hauturière</div>
+        <h3 data-en="A crossing">Une traversée</h3>
+        <p data-en="Before departure, the timeline scrolls through the ocean weather day by day, to choose the window. The Offshore profile calculates the fastest route for your boat. At sea, continuous routing recalculates it and gives the course to steer. AIS and alarms keep watch; without GPS, a celestial fix remains possible.">Avant le départ, la frise du temps fait défiler la météo de l'océan jour par jour, pour choisir la fenêtre. Le profil Hauturier calcule la route la plus rapide pour votre bateau. En mer, le routage en continu la recalcule et donne le cap à suivre. L'AIS et les alarmes assurent la veille&#8239;; sans GPS, le point astral reste possible.</p>
+        <div class="fonctions">
+          <span class="lib" data-en="Features used">Fonctions utilisées</span>
+          <a href="features.html#d-meteo"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-meteo"/></svg><span data-en="Weather">Météo</span></a>
+          <a href="features.html#d-routage"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-routage"/></svg><span data-en="Routing">Routage</span></a>
+          <a href="features.html#d-veille"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-veille"/></svg><span data-en="Watch and AIS">Veille et AIS</span></a>
+          <a href="features.html#d-position"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-position"/></svg><span data-en="Position and astronomy">Position et astronomie</span></a>
         </div>
-      </article>
-      <article class="porte">
-        <canvas class="vignette" data-scene="morbihan" width="600" height="300" aria-label="Les isochrones et la route de la sortie du golfe du Morbihan" data-en-aria-label="The isochrones and the route out of the Gulf of Morbihan"></canvas>
-        <div class="corps">
-          <div class="nom"><span>Coastal</span><small data-en="along the coast">à la côte</small></div>
-          <p class="pour" data-en="For sailors who want simple, safe navigation, from one stop to the next.">Pour les plaisanciers qui veulent une navigation simple et sûre, d'une étape à l'autre.</p>
-          <div class="cases">
-            <div class="case"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13" cy="13" r="5"/><path d="M13 3 v 2 M 3 13 h 2 M 6 6 l 1.5 1.5 M 20 6 l -1.5 1.5"/><path d="M12 27 h 14 a 5 5 0 0 0 -1 -9.9 a 7 7 0 0 0 -12.6 3 a 3.5 3.5 0 0 0 -.4 6.9 z"/></svg><span data-en="Today's weather">La météo du jour</span></div>
-            <div class="case"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8 q 6 4 10 0 t 10 0" opacity=".6"/><circle cx="7" cy="27" r="2.5"/><path d="M9 25 C 14 20, 20 24, 26 12"/><circle cx="27" cy="10" r="3"/></svg><span data-en="Current and coastlines">Courant et côtes</span></div>
-            <div class="case"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 23 a 12 12 0 1 1 24 0"/><path d="M17 23 L 24 14"/><circle cx="17" cy="23" r="2" fill="currentColor"/></svg><span data-en="Onboard instruments">Les instruments du bord</span></div>
-            <div class="case"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="17" cy="7" r="3"/><path d="M17 10 v 19 M 10 15 h 14 M 6 21 q 2 8 11 8 q 9 0 11 -8"/></svg><span data-en="Anchor alarm">L'alarme de mouillage</span></div>
-          </div>
-          <a class="suite" href="coastal.html" data-en="Sailing coastal →">Naviguer à la côte →</a>
+      </div>
+    </article>
+
+    <article class="histoire inverse">
+      <figure class="ecran-maquette" data-maquette="veille" role="img" aria-label="Les navires AIS autour du bateau en baie de Quiberon, avec leur route prévue, et le panneau des cibles rangées par CPA" data-en-aria-label="AIS ships around the boat in Quiberon Bay, with their predicted tracks, and the panel of targets sorted by CPA"></figure>
+      <div class="recit">
+        <div class="qui" data-en="Coastal cruising">Cabotage côtier</div>
+        <h3 data-en="A weekend from port to port">Un week-end de port en port</h3>
+        <p data-en="The timeline shows how the wind evolves over the day. The Coastal profile calculates the leg, taking into account the current, the distance from the coast and the marks to respect. Under way, AIS vessels are shown with their predicted route three hours ahead. At anchor, the alarm goes off if the boat drags.">La frise du temps montre l'évolution du vent sur la journée. Le profil Côtier calcule l'étape en tenant compte du courant, de la distance à la côte et des marques à respecter. En route, les navires AIS s'affichent avec leur route prévue à trois heures. Au mouillage, l'alarme se déclenche si le bateau chasse.</p>
+        <div class="fonctions">
+          <span class="lib" data-en="Features used">Fonctions utilisées</span>
+          <a href="features.html#d-meteo"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-meteo"/></svg><span data-en="Weather">Météo</span></a>
+          <a href="features.html#d-routage"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-routage"/></svg><span data-en="Routing">Routage</span></a>
+          <a href="features.html#d-veille"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-veille"/></svg><span data-en="Watch and AIS">Veille et AIS</span></a>
         </div>
-      </article>
-    </div>
+      </div>
+    </article>
+
+    <article class="histoire">
+      <figure class="ecran-maquette" data-maquette="instruments" role="img" aria-label="Les instruments sur la carte : la polaire, le vent, la vitesse du bateau face à sa vitesse polaire et l'efficacité polaire" data-en-aria-label="The instruments on the chart: the polar, the wind, the boat's speed against its polar speed and polar efficiency"></figure>
+      <div class="recit">
+        <div class="qui" data-en="Racing">Régate</div>
+        <h3 data-en="A regatta">Une régate</h3>
+        <p data-en="The boat's polar can be imported and smoothed. The Racing profile calculates the fastest route around the required marks. On board, instruments received over NMEA compare the boat's speed with its polar speed. The learning polar fills in with the measured speeds.">La polaire du bateau s'importe et se lisse. Le profil Régate calcule la route la plus rapide en passant les marques imposées. À bord, les instruments reçus en NMEA comparent la vitesse du bateau à sa vitesse polaire. La polaire d'apprentissage se complète avec les vitesses mesurées.</p>
+        <div class="fonctions">
+          <span class="lib" data-en="Features used">Fonctions utilisées</span>
+          <a href="features.html#d-polaires"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-polaires"/></svg><span data-en="Polars">Polaires</span></a>
+          <a href="features.html#d-routage"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-routage"/></svg><span data-en="Routing">Routage</span></a>
+          <a href="features.html#d-instruments"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-instruments"/></svg><span data-en="Instruments">Instruments</span></a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
-<section class="bloc" id="forts">
+<section class="bloc" id="suite">
   <div class="wrap">
-    <div class="forts">
-      <div class="fort"><h3 data-en="Reliable routing">Un routage fiable</h3><p data-en="The engine follows the weather step by step, rounds the coastlines and accounts for tidal current.">Le moteur suit la météo pas à pas, contourne les côtes et tient compte du courant de marée.</p></div>
-      <div class="fort"><h3 data-en="Readable weather">Une météo lisible</h3><p data-en="Wind, waves and current on the chart, with a timeline to sweep through the hours.">Vent, vagues et courant sur la carte, avec une frise pour balayer les heures.</p></div>
-      <div class="fort"><h3 data-en="Onboard instruments">Les instruments du bord</h3><p data-en="NMEA 0183 and AIS, on a grid you arrange your own way.">NMEA 0183 et AIS, sur une grille que vous composez à votre main.</p></div>
-      <div class="fort"><h3 data-en="Offline">Sans réseau</h3><p data-en="Charts and weather files stay on board when the connection drops.">Cartes et fichiers météo restent à bord quand la connexion tombe.</p></div>
+    <div class="trois">
+      <a class="porte3" href="roadmap.html">
+        <span class="eyebrow">Roadmap</span>
+        <h3 data-en="Next steps">Les prochaines étapes</h3>
+        <ol class="etapes">
+          <li data-en="The mobile app, with your data on all your devices">L'application mobile, avec vos données sur tous vos appareils</li>
+          <li>Sparring Skipper</li>
+          <li data-en="The Digital Twin">Le Digital Twin</li>
+        </ol>
+        <span class="suite" data-en="See the roadmap →">Voir la roadmap →</span>
+      </a>
+      <a class="porte3" href="principes.html">
+        <span class="eyebrow" data-en="Principles">Principes</span>
+        <h3 data-en="Rigorous methods, a fair price">Des méthodes rigoureuses, un prix juste</h3>
+        <ul class="etapes puces">
+          <li data-en="Scientific methods, tested and published">Des méthodes scientifiques, vérifiées et publiées</li>
+          <li data-en="Algorithms compute; AI orchestrates">Les algorithmes calculent&#8239;; l'IA&nbsp;orchestre</li>
+          <li data-en="The app is free, with every feature">L'application gratuite, avec toutes ses fonctions</li>
+        </ul>
+        <span class="suite" data-en="Read our principles →">Lire nos principes →</span>
+      </a>
+      <div class="porte3 telecharger">
+        <span class="eyebrow" data-en="Getting started">Pour commencer</span>
+        <h3 data-en="Download Sailaware">Télécharger Sailaware</h3>
+        <p data-en="For macOS and Windows. A nine-page getting-started guide, then your boat and your first voyage.">Pour macOS et Windows. Un guide de démarrage de neuf pages, puis votre bateau et votre premier voyage.</p>
+        <a class="btn" href="download.html" data-en="Download">Télécharger</a>
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="bloc preuve" id="preuve">
-  <div class="wrap">
-    <div class="tete">
-      <div class="eyebrow" data-en="Routing put to the test">Le routage mis à l'épreuve</div>
-      <h2 data-en="From strong-current passages to crossing the Pacific.">Du passage à fort courant à la traversée du Pacifique.</h2>
-      <p data-en="We had Sailaware route twenty-five real passages, from Breton channels to ocean crossings. Then we had a simulated boat sail each route, on the same weather, to check the promised times.">Nous avons fait router Sailaware sur vingt-cinq voyages réels, des chenaux bretons aux traversées océaniques. Puis nous avons fait suivre chaque route par un bateau simulé, sur la même météo, pour vérifier les heures promises.</p>
-    </div>
-    <div class="chiffres">
-      <div class="chiffre"><b>135</b><span data-en="routes computed">routes calculées</span></div>
-      <div class="chiffre"><b>25</b><span data-en="passages, from 11 to 2,960 miles">voyages, de 11 à 2&nbsp;960 milles</span></div>
-      <div class="chiffre"><b>25 / 25</b><span data-en="passages brought to port">voyages menés au port</span></div>
-      <div class="chiffre"><b>&lt; 1 min</b><span data-en="off the promised time, all along each route">d'écart à l'heure promise, tout au long de chaque route</span></div>
-    </div>
-    <div class="familles4">
-      <article class="fam">
-        <svg viewBox="0 0 240 110" aria-hidden="true">
-          <rect width="240" height="110" fill="var(--sea)"/>
-          <g fill="var(--land)" stroke="var(--coast)" stroke-width="1"><path d="M0 0 H 240 V 22 C 200 34, 170 18, 140 30 S 90 40, 60 26 S 20 30, 0 24 Z"/><path d="M0 110 V 84 C 30 74, 60 92, 96 80 S 150 70, 176 86 S 220 80, 240 88 V 110 Z"/><path d="M104 50 c 8 -6 18 -2 20 6 c 2 8 -10 12 -18 8 c -6 -3 -6 -10 -2 -14 Z"/><path d="M160 44 c 6 -4 14 0 14 6 c 0 6 -8 8 -13 5 c -4 -3 -4 -8 -1 -11 Z"/><circle cx="70" cy="62" r="4"/><circle cx="196" cy="62" r="3.5"/></g>
-          <path d="M14 58 C 40 50, 56 74, 84 64 S 126 70, 142 62 S 168 70, 184 58 S 214 56, 228 56" fill="none" stroke="var(--route)" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="14" cy="58" r="3.5" fill="var(--fg)"/><circle cx="228" cy="56" r="4.5" fill="none" stroke="var(--route)" stroke-width="2"/>
-        </svg>
-        <div class="texte"><h3 data-en="Very coastal, constrained">Très côtier, contraint</h3><div class="dist" data-en="5 passages · 11 to 29 miles">5 voyages · 11 à 29 milles</div><p data-en="Raz de Sein, Fromveur passage, Calanques, Belle-Île, the way out of the Gulf of Morbihan: narrow channels and current.">Raz de Sein, passage du Fromveur, Calanques, Belle-Île, la sortie du golfe du Morbihan : des chenaux étroits et du courant.</p></div>
-      </article>
-      <article class="fam">
-        <svg viewBox="0 0 240 110" aria-hidden="true">
-          <rect width="240" height="110" fill="var(--sea)"/>
-          <path d="M0 0 H 120 C 110 18, 128 30, 114 44 S 92 70, 98 110 H 0 Z" fill="var(--land)" stroke="var(--coast)" stroke-width="1"/>
-          <path d="M240 60 C 220 64, 210 82, 214 110 H 240 Z" fill="var(--land)" stroke="var(--coast)" stroke-width="1"/>
-          <path d="M126 22 C 150 40, 150 60, 170 74 S 200 86, 214 92" fill="none" stroke="var(--route)" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="126" cy="22" r="3.5" fill="var(--fg)"/><circle cx="214" cy="92" r="4.5" fill="none" stroke="var(--route)" stroke-width="2"/>
-        </svg>
-        <div class="texte"><h3 data-en="Coastal">Côtier</h3><div class="dist" data-en="7 passages · 68 to 180 miles">7 voyages · 68 à 180 milles</div><p data-en="Solent → Cherbourg, Cap de Creus → Barcelona, Saint-Tropez → Genoa: the coast and its headlands.">Solent → Cherbourg, cap de Creus → Barcelone, Saint-Tropez → Gênes : la côte et ses caps.</p></div>
-      </article>
-      <article class="fam">
-        <svg viewBox="0 0 240 110" aria-hidden="true">
-          <rect width="240" height="110" fill="var(--sea)"/>
-          <path d="M0 0 H 46 C 40 20, 50 34, 34 52 S 18 90, 0 96 Z" fill="var(--land)" stroke="var(--coast)" stroke-width="1"/>
-          <path d="M240 110 V 70 C 226 76, 214 92, 200 110 Z" fill="var(--land)" stroke="var(--coast)" stroke-width="1"/>
-          <g stroke="var(--iso)" fill="none" stroke-width="1" opacity=".6"><path d="M50 10 Q 120 40 90 104"/><path d="M60 4 Q 160 44 140 108"/><path d="M80 2 Q 200 46 190 108"/></g>
-          <path d="M46 22 C 90 30, 150 50, 214 92" fill="none" stroke="var(--route)" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="46" cy="22" r="3.5" fill="var(--fg)"/><circle cx="214" cy="92" r="4.5" fill="none" stroke="var(--route)" stroke-width="2"/>
-        </svg>
-        <div class="texte"><h3 data-en="Offshore">Au large</h3><div class="dist" data-en="6 passages · 290 to 700 miles">6 voyages · 290 à 700 milles</div><p data-en="Galicia → Lisbon, Marseille → Malta, Marseille → Corfu: several days at sea and passing weather systems.">Galice → Lisbonne, Marseille → Malte, Marseille → Corfou : plusieurs jours de mer et des systèmes qui passent.</p></div>
-      </article>
-      <article class="fam">
-        <svg viewBox="0 0 240 110" aria-hidden="true">
-          <rect width="240" height="110" fill="var(--sea)"/>
-          <g fill="none" stroke="var(--line-strong)" stroke-width="1"><path d="M0 30 Q 120 10 240 30"/><path d="M0 60 Q 120 44 240 60"/><path d="M0 90 Q 120 78 240 90"/><path d="M60 0 Q 50 55 60 110"/><path d="M120 0 V 110"/><path d="M180 0 Q 190 55 180 110"/></g>
-          <path d="M228 74 C 180 24, 70 18, 16 66" fill="none" stroke="var(--route)" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="228" cy="74" r="3.5" fill="var(--fg)"/><circle cx="16" cy="66" r="4.5" fill="none" stroke="var(--route)" stroke-width="2"/>
-        </svg>
-        <div class="texte"><h3>Bluewater</h3><div class="dist" data-en="7 passages · 1,670 to 2,960 miles">7 voyages · 1&nbsp;670 à 2&nbsp;960 milles</div><p data-en="Lorient → New York, Canaries → Antigua, New Zealand → Papeete: ocean crossings; three long arrivals from the Balearics to Brittany; and Les Sables → Las Palmas round Mallorca.">Lorient → New York, Canaries → Antigua, Nouvelle-Zélande → Papeete : des traversées d'océan ; trois longues arrivées des Baléares en Bretagne ; et Les Sables → Las Palmas par le tour de Majorque.</p></div>
-      </article>
-    </div>
-    <div class="pied">
-      <a class="btn btn-trait" href="routing.html#resultats" data-en="See all 135 routes, passage by passage">Voir les 135 routes, voyage par voyage</a>
-      <p data-en="Four boats, from cruiser to 60-foot racer, the five precision profiles, 35 routes with tidal current.">Quatre bateaux, du croiseur au 60 pieds de course, les cinq profils de précision, 35 routes avec courant de marée.</p>
-    </div>
-  </div>
-</section>
-
-<section class="bloc instru" id="instruments">
-  <div class="wrap">
-    <div class="tete">
-      <div class="eyebrow" data-en="The instruments">Les instruments</div>
-      <h2 data-en="Smart instruments, to sail safe and fast.">Des instruments intelligents, pour naviguer sûr et vite.</h2>
-      <p data-en="They don't just display: they compare the boat with its polar, turn the route into a course to steer and show the trend over the last hour. And you lay them out on the chart however you like.">Ils ne se contentent pas d'afficher : ils comparent le bateau à sa polaire, traduisent la route en cap à tenir et montrent la tendance de la dernière heure. Et vous les disposez sur la carte comme vous l'entendez.</p>
-    </div>
-    <div class="args">
-      <div class="arg"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 25 a 12 12 0 1 1 24 0"/><path d="M17 25 L 24 15"/><path d="M8 25 h 3 M 23 25 h 3"/></svg><div><b data-en="The boat against its polar">Le bateau face à sa polaire</b><span data-en="Live performance, target angle and speed, in green when all is well.">La performance en direct, l'angle et la vitesse visés, en vert quand tout va bien.</span></div></div>
-      <div class="arg"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="17" cy="17" r="12"/><path d="M17 8 l 4 12 l -4 -3 l -4 3 z" fill="currentColor"/></svg><div><b data-en="The route becomes a heading">La route devient un cap</b><span data-en="The course to steer and the arrival time, taken from the routing and corrected for current.">Le cap à suivre et l'heure d'arrivée, tirés du routage et corrigés du courant.</span></div></div>
-      <div class="arg"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24 l 6 -6 l 5 4 l 7 -10 l 8 6"/><path d="M4 29 h 26" opacity=".5"/></svg><div><b data-en="Trends at a glance">La tendance d'un coup d'œil</b><span data-en="Speed, efficiency, wind: the last hour's curve in the box.">Vitesse, efficacité, vent : la courbe de la dernière heure dans la case.</span></div></div>
-    </div>
-    <figure class="ecran-maquette" data-maquette="instruments" role="img" aria-label="Les instruments de Sailaware posés sur la carte" data-en-aria-label="Sailaware's instruments laid out on the chart"></figure>
-    <p class="legende-instr" data-en="The instruments redrawn from the app, on a real polar; each layout is saved and recalled in one click.">Les instruments redessinés d'après l'application, sur une vraie polaire ; chaque disposition s'enregistre et se rappelle d'un clic.</p>
-  </div>
-</section>
-
-<section class="bloc ss" id="ss">
-  <div class="wrap">
-    <div class="tete">
-      <div><span class="badge" data-en="Coming soon">Bientôt</span></div>
-      <h2>Sparring Skipper</h2>
-      <p class="principe" data-en="A sparring partner for the skipper. AI writes your briefings, <em>the computation provides every number.</em>">Un partenaire d'entraînement pour le skipper. L'IA rédige vos bulletins, <em>le calcul fournit chaque chiffre.</em></p>
-      <p data-en="No number is made up: every value comes from the weather models and the boat simulation, and two automatic checks reject any text that strays from them.">Aucun nombre n'est inventé : chaque valeur vient des modèles météo et de la simulation du bateau, et deux contrôles automatiques refusent un texte qui s'en écarte.</p>
-    </div>
-    <div class="volets">
-      <article class="volet">
-        <div class="nom">Sparring Skipper<b>Offshore</b></div>
-        <p data-en="Prepare a passage by understanding the weather: the systems at play, the possible scenarios, strategic routing up to sixteen days.">Préparer une traversée en comprenant la météo : les systèmes en jeu, les scénarios possibles, le routage stratégique jusqu'à seize jours.</p>
-      </article>
-      <article class="volet">
-        <div class="nom">Sparring Skipper<b>Coastal</b></div>
-        <p data-en="Peaceful anchorages and legs planned around your wishes and constraints: crew to pick up or drop off, supplies to take on, weather hazards.">Des mouillages sereins et des étapes planifiées selon vos envies et vos contraintes : équipiers à prendre ou à déposer, pleins à faire, aléas de la météo.</p>
-      </article>
-    </div>
-    <div class="niveaux"><span data-en="<b>1</b>a page for the crew"><b>1</b>une page pour l'équipage</span><span data-en="<b>2</b>the skipper's quick read"><b>2</b>la lecture rapide du skipper</span><span data-en="<b>3</b>the detail, for those who want to see everything"><b>3</b>le détail, pour qui veut tout voir</span></div>
-    <div class="actions"><a class="btn btn-trait" href="sparring-skipper.html#fin" data-en="Get notified">Être prévenu</a><small data-en="You'll receive a single message, at launch.">Vous recevrez un seul message, à l'ouverture.</small></div>
-  </div>
-</section>
-
-<section class="bloc fin" id="fin">
-  <div class="wrap">
-    <div>
-      <h2 data-en="Come aboard the beta.">Embarquez dans la bêta.</h2>
-      <p data-en="Sailaware is being tested by sailors. Request a key; it arrives by email.">Sailaware est en test auprès de navigateurs. Demandez une clé, elle arrive par courriel.</p>
-    </div>
-    <a class="btn btn-plein" href="download.html#acces" data-en="Request access">Demander l'accès</a>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div><a class="marque" href="index.html" style="font-size:16px"><img alt="" src="assets/logo.png" style="width:24px;height:24px;border-radius:6px">Sailaware</a><p style="margin-top:12px" data-en="Navigation software for macOS and Windows.">Logiciel de navigation pour macOS et Windows.</p></div>
-    <div><h4 data-en="Explore">Naviguer</h4><ul><li><a href="offshore.html">Offshore</a></li><li><a href="coastal.html">Coastal</a></li><li><a href="features.html" data-en="Features">Fonctionnalités</a></li><li><a href="routing.html" data-en="Routing">Le routage</a></li></ul></div>
-    <div><h4 data-en="Get started">Commencer</h4><ul><li><a href="download.html#acces" data-en="Request access">Demander l'accès</a></li><li><a href="download.html" data-en="Download">Télécharger</a></li><li><a href="sparring-skipper.html">Sparring Skipper</a></li></ul></div>
-    <div><h4>Sailaware</h4><ul><li><a href="about.html" data-en="About and contact">À propos et contact</a></li><li><a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a></li><li><a href="confidentialite.html" data-en="Privacy">Confidentialité</a></li><li class="reglages"><div class="pill-toggle" role="group" aria-label="Langue" data-en-aria-label="Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button class="icon-btn theme-btn" type="button" aria-label="Basculer jour / nuit" data-en-aria-label="Switch day / night"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></li></ul></div>
+    <div class="signature"><a class="marque" href="index.html" style="font-size:16px"><img alt="" src="assets/logo.png" style="width:24px;height:24px;border-radius:6px">Sailaware</a></div>
+    <nav aria-label="Pied de page" data-en-aria-label="Footer">
+      <a href="nouveautes.html" data-en="What's new">Nouveautés</a>
+      <a href="about.html" data-en="About">À propos</a>
+      <a href="about.html#contact">Contact</a>
+      <a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a>
+      <a href="confidentialite.html" data-en="Privacy">Confidentialité</a>
+    </nav>
+    <div class="reglages"><div class="pill-toggle" role="group" aria-label="Langue" data-en-aria-label="Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button class="icon-btn theme-btn" type="button" aria-label="Basculer jour / nuit" data-en-aria-label="Switch day / night"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div>
   </div>
 </footer>
 
-<script src="assets/eventail.js"></script>
+<script>
+/* La grande carte de l'ouverture : la maquette « routage » (assets/maquettes/routage.js), un vrai calcul Marseille → Split.
+   Elle est posée entière ; l'éventail se rejoue une fois la page affichée, puis sur « Revoir le calcul ».
+   Rien ne bouge si l'utilisateur a demandé moins d'animations. */
+(function () {
+  var f = document.getElementById("carte-ouverture"), b = document.getElementById("rejouer");
+  var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function poser() { if (window.MAQUETTES && MAQUETTES.routage) f.innerHTML = MAQUETTES.routage(); }
+  function jouer() {
+    var s = f.querySelector("svg"); if (!s) return;
+    s.classList.remove("mq-routage-joue"); s.classList.add("mq-routage-pret");
+    s.getBoundingClientRect(); s.classList.add("mq-routage-joue");
+  }
+  poser();
+  document.addEventListener("langue", poser);
+  if (calme) { b.hidden = true; return; }
+  b.addEventListener("click", jouer);
+  window.addEventListener("load", function () { setTimeout(jouer, 1800); });
+})();
+</script>
 </body>
 </html>

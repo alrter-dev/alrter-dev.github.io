@@ -1,12 +1,19 @@
 /* Maquette « voyages » de la page Fonctionnalités : l'écran Voyages de l'application, la liste à gauche, la page du voyage
    à droite — en-tête (statut, bateau, mode de navigation, pivots, points, distance), onglets, première ligne de la trace,
-   carte avec le parcours et la trace, barre d'actions où l'infobulle du bouton Rapport PDF est ouverte.
-   Relevé dans l'application (packages/app/src) :
-   - routes/voyages/VoyagesList.tsx : en-tête « Voyages » + bouton Nouveau, « Filtré par bateau », sections Actifs (or #eab308),
-     Planifiés (accent), Archivés (gris) ; carte d'un voyage (bord gauche or de 3 px pour l'actif, étoile, archivés à 70 %) ;
-   - routes/voyages/VoyageDetail.tsx et voyageDetailUi.tsx : en-tête, Kpi, TabButton, onglet Trace (colonnes 20/10/60/1fr/auto/28),
-     barre d'actions (boutons carrés de 36 px bordés de la couleur du texte, ordre étoile · corbeille · archive · rapport PDF ·
-     dossier des exports · enregistrer, ce dernier éteint tant que rien n'a changé) ; status.ts (couleurs des statuts) ;
+   carte avec le parcours et la trace, barre d'actions où l'infobulle du bouton « Désactiver ce voyage » est ouverte.
+   Relevé dans l'application (packages/app/src), redessiné le 29/11/2026 (N+707) sur l'écran actuel : deux statuts, Actif et
+   Inactif (2.17, N+632 ; plus de « Planifiés » ni d'« Archivés ») :
+   - routes/voyages/VoyagesList.tsx : en-tête « Voyages » + bouton Nouveau, « Filtré par bateau », deux sections, Actifs
+     (--color-warning) et Inactifs (--color-accent, les couleurs de l'ancien « Planifié »), chacune du plus récent au plus
+     ancien (VoyageRepository : ORDER BY created_at DESC) ; carte d'un voyage (bord gauche de 3 px et étoile à
+     --c-dessin-ambre pour l'actif ; aucun voyage grisé) ;
+   - routes/voyages/VoyageDetail.tsx et voyageDetailUi.tsx : en-tête (pastille du statut : --color-warning-pastille et
+     --color-warning-sur-pastille, icône à --c-dessin-ambre), Kpi, quatre onglets de même largeur (Route, Trace, Routages,
+     Météo), onglet Trace (désélectionner · tout sélectionner · supprimer : l'export GPX est passé en bas en 10.1, N+583),
+     barre d'actions (boutons carrés de 36 px bordés de la couleur du texte, ordre étoile · corbeille · « Désactiver ce
+     voyage » (StarOff, sur le voyage actif seulement) · export GPX · rapport PDF · dossier des exports · enregistrer, ce
+     dernier éteint tant que rien n'a changé) ; status.ts (couleurs des statuts) ; index.css (ambre : #fbbf24 la nuit ;
+     le jour --color-warning #a16207, --c-dessin-ambre #bf8600, pastille #fbbf24 à 18 % et texte #915806) ;
    - components/navMode/navModeItems.ts et VoyageNavModeBadge.tsx : la pastille du mode (Compétiteur, trophée, accent) ;
    - components/NavawayMap/layers/routeLine.ts (parcours : or #C5A572, 3 px, tirets 2-2, opacité 0,85),
      pointsTrace.ts (trace : lime #bef264, 2,5 px, tirets 2-3 ; points automatiques sans contour), lib/pointMethod.ts (GPS #10B981),
@@ -36,7 +43,8 @@
     coche: '<path d="M21 10.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.5"/><path d="m9 11 3 3L22 4"/>',
     corbeille: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
     etoile: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
-    archive: '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+    etoileBarree: '<path d="M8.34 8.34 2 9.27l5 4.87L5.82 21 12 17.77 18.18 21l-.59-3.43"/><path d="M18.42 12.76 22 9.27l-6.91-1L12 2l-1.44 2.91"/><line x1="2" x2="22" y1="2" y2="22"/>',
+    meteo: '<path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>',
     rapport: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
     dossier: '<path d="M10.7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v4.1"/><path d="m21 21-1.9-1.9"/><circle cx="17" cy="17" r="3"/>',
     enregistrer: '<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>'
@@ -58,9 +66,9 @@
   window.MAQUETTES.voyages = function () {
     var S = window.SCENES.morbihan, s = "";
     var style = "<style>" +
-      ".mq-voyages{--mqv-danger:#f87171}" +
-      ":root[data-theme=\"light\"] .mq-voyages{--mqv-danger:#dc2626}" +
-      "@media (prefers-color-scheme: light){:root:not([data-theme=\"dark\"]) .mq-voyages{--mqv-danger:#dc2626}}" +
+      // les couleurs de l'application, nuit puis jour (le site pose toujours data-theme sur la racine)
+      ".mq-voyages{--mqv-danger:#f87171;--mqv-ambre:#fbbf24;--mqv-dessin-ambre:#fbbf24;--mqv-statut-fond:color-mix(in srgb,#fbbf24 14%,transparent);--mqv-statut-texte:#fbbf24}" +
+      ":root[data-theme=\"light\"] .mq-voyages{--mqv-danger:#dc2626;--mqv-ambre:#a16207;--mqv-dessin-ambre:#bf8600;--mqv-statut-fond:color-mix(in srgb,#fbbf24 18%,transparent);--mqv-statut-texte:#915806}" +
       ".mq-voyages text{font-family:var(--mono)}" +
       ".mq-voyages-filet{stroke:var(--line-strong);stroke-width:.8}" +
       ".mq-voyages-t-liste{font-size:8.5px;font-weight:700;letter-spacing:.1em;fill:var(--fg)}" +
@@ -72,7 +80,7 @@
       ".mq-voyages-nom{font-size:9.5px;font-weight:700;letter-spacing:.02em;fill:var(--fg)}" +
       ".mq-voyages-sous{font-size:7.5px;fill:var(--fg)}" +
       ".mq-voyages-titre{font-size:12px;font-weight:700;letter-spacing:.02em;fill:var(--fg)}" +
-      ".mq-voyages-statut{font-size:7.5px;font-weight:700;letter-spacing:.1em;fill:#eab308}" +
+      ".mq-voyages-statut{font-size:7.5px;font-weight:700;letter-spacing:.1em;fill:var(--mqv-statut-texte)}" +
       ".mq-voyages-bateau{font-size:8px;fill:var(--muted)}" +
       ".mq-voyages-mode{font-size:8px;font-weight:600;fill:var(--accent)}" +
       ".mq-voyages-depuis{font-size:8px;fill:var(--dim)}" +
@@ -103,24 +111,25 @@
       return icone("chevron", 10, y + 5.5, 7.5, "var(--muted)", 2) + '<text x="24" y="' + (y + 12) + '" class="mq-voyages-section" fill="' + coul + '">' + esc(nom) + "</text>" +
         txt(190, y + 12, String(n), "mq-voyages-compte", "end") + '<line x1="0" y1="' + (y + 18) + '" x2="200" y2="' + (y + 18) + '" class="mq-voyages-filet"/>';
     }
-    function carte(y, nom, date, etat) {
-      var c = '<g' + (etat === "archive" ? ' opacity=".7"' : "") + ">";
-      if (etat === "actif") c += '<rect x="0" y="' + y + '" width="200" height="32" fill="var(--surface-2)"/><rect x="0" y="' + y + '" width="3" height="32" fill="#eab308"/>' +
-        icone("etoile", 182, y + 7.5, 7, "#eab308", 2, "#eab308");
+    // un voyage : l'actif, ouvert à droite, a le fond de la sélection, le bord ambre et l'étoile ; un inactif n'est pas grisé
+    function carte(y, nom, date, actif) {
+      var c = "<g>";
+      if (actif) c += '<rect x="0" y="' + y + '" width="200" height="32" fill="var(--surface-2)"/><rect x="0" y="' + y + '" width="3" height="32" fill="var(--mqv-dessin-ambre)"/>' +
+        icone("etoile", 182, y + 7.5, 7, "var(--mqv-dessin-ambre)", 2, "var(--mqv-dessin-ambre)");
       c += txt(12, y + 14, nom, "mq-voyages-nom") + txt(12, y + 25.5, "ALIZÉ · " + date, "mq-voyages-sous");
       return c + '<line x1="0" y1="' + (y + 32) + '" x2="200" y2="' + (y + 32) + '" class="mq-voyages-filet"/></g>';
     }
-    s += section(47, SW.t("ACTIFS", "ACTIVE"), "#eab308", 1) + carte(65, SW.t("Morbihan → Belle-Île", "Morbihan → Belle-Île"), SW.t("25 OCT. 26", "25 OCT 26"), "actif");
-    s += section(97, SW.t("PLANIFIÉS", "PLANNED"), "var(--accent)", 1) + carte(115, "Lorient → New York", SW.t("21 OCT. 26", "21 OCT 26"), "planifie");
-    s += section(147, SW.t("ARCHIVÉS", "ARCHIVED"), "var(--dim)", 2) + carte(165, "Quiberon → Houat", SW.t("14 SEPT. 26", "14 SEP 26"), "archive") +
-      carte(197, "Houat → Port-Navalo", SW.t("15 SEPT. 26", "15 SEP 26"), "archive");
+    // deux sections, Actifs puis Inactifs (list.section.actif / list.section.inactif), du plus récent au plus ancien
+    s += section(47, SW.t("ACTIFS", "ACTIVE"), "var(--mqv-ambre)", 1) + carte(65, SW.t("Morbihan → Belle-Île", "Morbihan → Belle-Île"), SW.t("25 OCT. 26", "25 OCT 26"), true);
+    s += section(97, SW.t("INACTIFS", "INACTIVE"), "var(--accent)", 3) + carte(115, "Lorient → New York", SW.t("21 OCT. 26", "21 OCT 26")) +
+      carte(147, "Houat → Port-Navalo", SW.t("15 SEPT. 26", "15 SEP 26")) + carte(179, "Quiberon → Houat", SW.t("14 SEPT. 26", "14 SEP 26"));
 
     // ── la page du voyage (VoyageDetail.tsx) : en-tête
     s += '<rect x="200.5" y="0" width="399.5" height="375" fill="var(--bg)"/>';
-    s += icone("route", 213, 10, 13, "#eab308", 1.75);
+    s += icone("route", 213, 10, 13, "var(--mqv-dessin-ambre)", 1.75);
     var titre = "Morbihan → Belle-Île", statut = SW.t("ACTIF", "ACTIVE"), xb = 232 + large(titre, 12, .02) + 6, lst = large(statut, 7.5, .1) + 6;
     s += txt(232, 22, titre, "mq-voyages-titre");
-    s += '<rect x="' + xb + '" y="13.5" width="' + lst + '" height="11" rx="2" fill="#eab308" fill-opacity=".18"/>' + txt(xb + 3, 21.6, statut, "mq-voyages-statut");
+    s += '<rect x="' + xb + '" y="13.5" width="' + lst + '" height="11" rx="2" fill="var(--mqv-statut-fond)"/>' + txt(xb + 3, 21.6, statut, "mq-voyages-statut");
     s += icone("voilier", 232, 28.5, 7, "var(--muted)", 1.75) + txt(242, 34.5, "Alizé", "mq-voyages-bateau");
     var mode = SW.t("Compétiteur", "Racer"), xm = 242 + large(mode, 8);
     s += icone("trophee", 232, 40, 7, "var(--fg)", 2) + txt(242, 46, mode, "mq-voyages-mode") + icone("chevron", xm + 2, 40.5, 7, "var(--dim)", 2) +
@@ -132,12 +141,13 @@
       xk -= Math.max(large(kpis[i][0], 7, .1), large(kpis[i][1], 9)) + 11;
     }
     s += '<line x1="200" y1="54" x2="600" y2="54" class="mq-voyages-filet"/>';
-    // les onglets : Route · Trace (ouvert) · Routages
-    var onglets = [["pivots", SW.t("ROUTE (3)", "ROUTE (3)")], ["epingle", SW.t("TRACE (22)", "TRACK (22)")], ["route", SW.t("ROUTAGES (1)", "ROUTINGS (1)")]];
+    // les quatre onglets, de même largeur : Route · Trace (ouvert) · Routages · Météo (les trois fichiers d'un voyage neuf)
+    var onglets = [["pivots", SW.t("ROUTE (3)", "ROUTE (3)")], ["epingle", SW.t("TRACE (22)", "TRACK (22)")], ["route", SW.t("ROUTAGES (1)", "ROUTINGS (1)")],
+      ["meteo", SW.t("MÉTÉO (3)", "WEATHER (3)")]];
     onglets.forEach(function (o, i) {
-      var cx = 272 + i * 128, l = 11 + large(o[1], 7.5, .1), x0 = cx - l / 2, actif = i === 1, coul = actif ? "var(--accent)" : "var(--muted)";
+      var cx = 256 + i * 96, l = 11 + large(o[1], 7.5, .1), x0 = cx - l / 2, actif = i === 1, coul = actif ? "var(--accent)" : "var(--muted)";
       s += icone(o[0], x0, 60.5, 8, coul, 1.75) + txt(x0 + 11, 67.2, o[1], "mq-voyages-onglet" + (actif ? " mq-voyages-actif" : ""));
-      if (actif) s += '<rect x="' + (cx - 64) + '" y="72" width="128" height="2" fill="var(--accent)"/>';
+      if (actif) s += '<rect x="' + (cx - 48) + '" y="72" width="96" height="2" fill="var(--accent)"/>';
     });
     s += '<line x1="200" y1="74" x2="600" y2="74" class="mq-voyages-filet"/>';
     // l'onglet Trace : barre d'outils, compte, première ligne (les plus anciens d'abord)
@@ -145,7 +155,7 @@
       return '<g' + (opac ? ' opacity="' + opac + '"' : "") + '><rect x="' + x + '" y="' + y + '" width="' + t + '" height="' + t + '" rx="3" fill="' + fond +
         '" stroke="var(--fg)" stroke-width=".7"/>' + icone(n, x + (t - t * .46) / 2, y + (t - t * .46) / 2, t * .46, coul, 2) + "</g>";
     }
-    s += bouton(213, 80, 18, "var(--surface-2)", "telecharger", "var(--fg)") + bouton(525, 80, 18, "var(--surface-2)", "carre", "var(--fg)") +
+    s += bouton(525, 80, 18, "var(--surface-2)", "carre", "var(--fg)") +
       bouton(547, 80, 18, "var(--surface-2)", "coche", "var(--fg)") + bouton(569, 80, 18, "color-mix(in srgb, var(--mqv-danger) 14%, transparent)", "corbeille", "var(--mqv-danger)", ".4");
     s += txt(214, 108.5, SW.t("22 points", "22 points"), "mq-voyages-petit");
     s += '<rect x="213" y="113" width="374" height="17" rx="3" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width=".7"/>' +
@@ -187,13 +197,15 @@
     s += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="5.5" fill="#9B59B6" stroke="#fff" stroke-width="1.8"/>' +
       '<path d="M0 -4L3 3.4L0 1.7L-3 3.4Z" transform="translate(' + b[0] + " " + b[1] + ') rotate(245)" fill="#fff"/></g>';
 
-    // ── la barre d'actions, à droite ; l'infobulle (attribut title) du bouton Rapport PDF est ouverte
+    // ── la barre d'actions, à droite ; l'infobulle (attribut title) du bouton « Désactiver ce voyage » est ouverte
+    //    (detail.footer.desactiver ; l'étoile barrée ne paraît que sur le voyage actif, à la place de l'ancien « Archiver »)
     s += '<rect x="200.5" y="338" width="399.5" height="37" fill="var(--surface)"/><line x1="200" y1="338" x2="600" y2="338" class="mq-voyages-filet"/>';
-    s += bouton(431, 345, 22, "color-mix(in srgb, var(--accent) 14%, transparent)", "etoile", "var(--accent)").replace('fill="none" stroke="var(--accent)"', 'fill="var(--accent)" stroke="var(--accent)"') +
-      bouton(458, 345, 22, "color-mix(in srgb, var(--mqv-danger) 14%, transparent)", "corbeille", "var(--mqv-danger)") +
-      bouton(485, 345, 22, "var(--surface-2)", "archive", "var(--fg)") + bouton(512, 345, 22, "var(--surface-2)", "rapport", "var(--fg)") +
-      bouton(539, 345, 22, "var(--surface-2)", "dossier", "var(--fg)") + bouton(566, 345, 22, "var(--accent)", "enregistrer", "var(--on-accent)", ".4");
-    var bulle = SW.t("Générer le rapport PDF du voyage", "Generate the voyage PDF report"), lbu = bulle.length * 4.1 + 12, xbu = Math.min(592 - lbu, 523 - lbu / 2);
+    s += bouton(404, 345, 22, "color-mix(in srgb, var(--accent) 14%, transparent)", "etoile", "var(--accent)").replace('fill="none" stroke="var(--accent)"', 'fill="var(--accent)" stroke="var(--accent)"') +
+      bouton(431, 345, 22, "color-mix(in srgb, var(--mqv-danger) 14%, transparent)", "corbeille", "var(--mqv-danger)") +
+      bouton(458, 345, 22, "var(--surface-2)", "etoileBarree", "var(--muted)") + bouton(485, 345, 22, "var(--surface-2)", "telecharger", "var(--fg)") +
+      bouton(512, 345, 22, "var(--surface-2)", "rapport", "var(--fg)") + bouton(539, 345, 22, "var(--surface-2)", "dossier", "var(--fg)") +
+      bouton(566, 345, 22, "var(--accent)", "enregistrer", "var(--on-accent)", ".4");
+    var bulle = SW.t("Désactiver ce voyage", "Deactivate this voyage"), lbu = bulle.length * 4.1 + 12, xbu = Math.min(592 - lbu, 469 - lbu / 2);
     s += '<rect x="' + xbu.toFixed(1) + '" y="321" width="' + lbu.toFixed(1) + '" height="14" rx="3" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width=".7"/>' +
       txt((xbu + 6).toFixed(1), 330.8, bulle, "mq-voyages-bulle");
 
