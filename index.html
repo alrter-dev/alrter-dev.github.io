@@ -85,6 +85,11 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--fg); }
 footer .reglages { margin-top: 0; }
+
+/* le crédit des courants de Copernicus Marine (sa licence le veut sur la page d'accueil) */
+.credits-donnees .wrap { padding-block: 0 22px; }
+.credits-donnees p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--dim); overflow-wrap: anywhere; }
+.credits-donnees a { color: var(--muted); white-space: nowrap; }
 </style>
 <style media="(max-width: 960px)">
 nav.menu { display: none; }
@@ -254,6 +259,12 @@ footer .wrap { flex-direction: column; align-items: flex-start; }
   </div>
 </section>
 </main>
+
+<div class="credits-donnees">
+  <div class="wrap">
+    <p><span data-en="Ocean currents:">Courants marins&#8239;:</span> <span lang="en">Generated using E.U. Copernicus Marine Service Information;</span> <a href="https://doi.org/10.48670/moi-00016">10.48670/moi-00016</a>, <a href="https://doi.org/10.48670/moi-00054">10.48670/moi-00054</a>, <a href="https://doi.org/10.48670/moi-00027">10.48670/moi-00027</a>, <a href="https://doi.org/10.48670/mds-00359">10.48670/mds-00359</a>, <a href="https://doi.org/10.48670/moi-00010">10.48670/moi-00010</a>. <a href="mentions-legales.html#sources-meteo" data-en="All weather sources →">Toutes les sources météo →</a></p>
+  </div>
+</div>
 
 <footer>
   <div class="wrap">

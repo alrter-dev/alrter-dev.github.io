@@ -28,6 +28,11 @@
 .liste-c li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; color: var(--muted); font-size: 16px; line-height: 1.55; }
 .liste-c li::before { content: "→"; font-family: var(--mono); color: var(--accent); }
 .mise-a-jour { font: 500 13px/1.4 var(--mono); color: var(--dim); }
+.fiche.sources dd { display: grid; gap: 8px; }
+.fiche.sources > div + div { border-top: 1px solid var(--line); padding-top: 16px; }
+.fiche.sources dd p { font-size: 15.5px; }
+.fiche.sources .note { font-size: 14px; color: var(--dim); }
+.fiche.sources .impose { font-size: 14.5px; line-height: 1.55; border-left: 2px solid var(--line); padding-left: 12px; overflow-wrap: anywhere; }
 
 /* le pied de page de l'accueil (refonte 7.3) */
 footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
@@ -97,15 +102,56 @@ footer .reglages { margin-top: 0; }
         <p data-en="The texts, illustrations and software of Sailaware belong to their publisher. Any reproduction, even partial, requires the publisher's written consent.">Les textes, les illustrations et le logiciel Sailaware appartiennent à leur éditeur. Toute reproduction, même partielle, demande son accord écrit.</p>
         <p data-en="The coastline in the site's illustrations comes from GSHHG, a public coastline database compiled by Paul Wessel and Walter H. F. Smith.">Le trait de côte des illustrations du site vient de GSHHG, une base de données publique de traits de côte établie par Paul Wessel et Walter H. F. Smith.</p>
       </section>
+      <section id="sources-meteo">
+        <h2 data-en="Weather sources">Sources météo</h2>
+        <p data-en="Sailaware serves forecasts published by public weather services and by Copernicus. It crops each forecast to the requested area, converts it to GRIB where needed and re-encodes it for delivery: the values remain the producer’s, up to rounding. The “Sailaway” model is the exception: Sailaware computes it from GFS. None of these producers endorses Sailaware or is affiliated with it.">Sailaware sert des prévisions publiées par des services météorologiques publics et par Copernicus. Il découpe chaque prévision à la zone demandée, la convertit au format GRIB si besoin et la réencode pour l'envoyer&#8239;: les valeurs restent celles du producteur, à l'arrondi près. Le modèle «&nbsp;Sailaway&nbsp;» fait exception&#8239;: Sailaware le calcule à partir de GFS. Aucun de ces producteurs ne soutient Sailaware ni ne lui est affilié.</p>
+        <dl class="fiche sources">
+          <div><dt>ECMWF — IFS, AIFS, ECWAM</dt><dd>
+            <p class="note" data-en="The notice required by ECMWF, as worded by ECMWF:">La mention que l'ECMWF impose, telle qu'il l'écrit&#8239;:</p>
+            <p class="impose" lang="en">Copyright statement: Copyright "This service is based on data and products of the European Centre for Medium-Range Weather Forecasts (ECMWF)".<br>
+              Source <a href="https://www.ecmwf.int">www.ecmwf.int</a><br>
+              Licence Statement: This ECMWF data is published under a Creative Commons Attribution 4.0 International (CC BY 4.0). <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a><br>
+              Disclaimer: ECMWF does not accept any liability whatsoever for any error or omission in the data, their availability, or for any loss or damage arising from their use.</p>
+            <p data-en="Modifications: Sailaware crops this data to the requested area and re-encodes it.">Modifications&#8239;: Sailaware découpe ces données à la zone demandée et les réencode.</p>
+          </dd></div>
+          <div><dt>DWD — ICON-EU, ICON-D2, EWAM, GWAM</dt><dd>
+            <p data-en="Source: Deutscher Wetterdienst">Source&#8239;: Deutscher Wetterdienst</p>
+            <p data-en="Licence: Creative Commons BY 4.0 (<a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>)">Licence&#8239;: Creative Commons BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</p>
+          </dd></div>
+          <div><dt>Météo-France — ARPEGE, AROME, MFWAM</dt><dd>
+            <p data-en="Source: Météo-France">Source&#8239;: Météo-France</p>
+            <p data-en="Licence: <a href='https://www.data.gouv.fr/pages/legal/licences/etalab-2.0'>Licence Ouverte / Open Licence version 2.0</a> (Etalab)">Licence&#8239;: <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte / Open Licence version 2.0</a> (Etalab)</p>
+            <p data-en="The update date of each forecast is the time it was computed (the “run”), shown with each weather file in the app.">La date de mise à jour de chaque prévision est l'heure de son calcul (le «&nbsp;run&nbsp;»), affichée avec chaque fichier météo dans l'application.</p>
+          </dd></div>
+          <div><dt data-en="Copernicus Marine — currents">Copernicus Marine — courants</dt><dd>
+            <p class="note" data-en="The credit requested by Copernicus Marine, as worded by Copernicus Marine:">La mention que Copernicus Marine demande, telle qu'il l'écrit&#8239;:</p>
+            <p class="impose" lang="en">Generated using E.U. Copernicus Marine Service Information;<br>
+              Global Ocean Physics Analysis and Forecast — <a href="https://doi.org/10.48670/moi-00016">https://doi.org/10.48670/moi-00016</a><br>
+              Atlantic - European North West Shelf - Ocean Physics Analysis and Forecast — <a href="https://doi.org/10.48670/moi-00054">https://doi.org/10.48670/moi-00054</a><br>
+              Atlantic-Iberian Biscay Irish- Ocean Physics Analysis and Forecast — <a href="https://doi.org/10.48670/moi-00027">https://doi.org/10.48670/moi-00027</a><br>
+              Mediterranean Sea Physics Analysis and Forecast — <a href="https://doi.org/10.48670/mds-00359">https://doi.org/10.48670/mds-00359</a><br>
+              Baltic Sea Physics Analysis and Forecast — <a href="https://doi.org/10.48670/moi-00010">https://doi.org/10.48670/moi-00010</a></p>
+            <p data-en="Licence: <a href='https://marine.copernicus.eu/user-corner/service-commitments-and-licence'>Copernicus Marine Service Commitments and Licence</a> (free of charge)">Licence&#8239;: <a href="https://marine.copernicus.eu/user-corner/service-commitments-and-licence">Copernicus Marine Service Commitments and Licence</a> (gratuite)</p>
+          </dd></div>
+          <div><dt>NOAA — GFS, GFS-Wave</dt><dd>
+            <p data-en="Source: NOAA, National Centers for Environmental Prediction (NCEP). Public domain data, not subject to copyright.">Source&#8239;: NOAA, National Centers for Environmental Prediction (NCEP). Données du domaine public, non soumises au droit d'auteur.</p>
+            <p data-en="The “Sailaway” model is not original NOAA data: Sailaware computes it from GFS.">Le modèle «&nbsp;Sailaway&nbsp;» n'est pas une donnée originale de la NOAA&#8239;: Sailaware le calcule à partir de GFS.</p>
+          </dd></div>
+          <div><dt data-en="NASA — OSCAR (currents)">NASA — OSCAR (courants)</dt><dd>
+            <p data-en="Source: NASA, PO.DAAC.">Source&#8239;: NASA, PO.DAAC.</p>
+            <p class="impose" lang="en">ESR; Dohan, Kathleen (2022). Ocean Surface Current Analyses Real-time (OSCAR) Surface Currents - Near Real Time 0.25 Degree (Version 2.0). PO.DAAC, CA, USA. <a href="https://doi.org/10.5067/OSCAR-25N20">https://doi.org/10.5067/OSCAR-25N20</a></p>
+          </dd></div>
+        </dl>
+      </section>
       <section>
         <h2 data-en="Terms of use of the application">Conditions d'utilisation de l'application</h2>
-        <p data-en="The Sailaware application has its own terms of use, which can be read in its settings, under “Terms of use”.">L'application Sailaware a ses propres conditions d'utilisation, lisibles dans ses réglages, rubrique « Conditions d'utilisation ».</p>
+        <p data-en="The Sailaware application has its own terms of use, which can be read in the app: Settings › Terms of use.">L'application Sailaware a ses propres conditions d'utilisation, lisibles dans l'application&#8239;: Paramètres › Conditions d'utilisation.</p>
       </section>
       <section>
         <h2 data-en="Personal data">Données personnelles</h2>
         <p data-en="What the site and the application collect, and your rights, are described on the <a href='confidentialite.html'>Privacy</a> page.">Ce que le site et l'application recueillent, et vos droits, sont décrits à la page <a href="confidentialite.html">Confidentialité</a>.</p>
       </section>
-      <p class="mise-a-jour" data-en="Last updated: 30 October 2026.">Mise à jour : 30 octobre 2026.</p>
+      <p class="mise-a-jour" data-en="Last updated: 30 November 2026.">Mise à jour&#8239;: 30 novembre 2026.</p>
     </div>
   </div>
 </section>
